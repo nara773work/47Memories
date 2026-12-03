@@ -1,66 +1,141 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 目次
+- [概要](#概要)
+- [デモ・スクリーンショット](#デモスクリーンショット)
+- [使用技術](#使用技術)
+- [機能・特徴](#機能特徴)
+- [ER図](#ER図)
+- [利用手順](#利用手順)
+- [環境構築手順](#環境構築手順)
+- [初期データ](#初期データ)
+- [学習メモ](#学習メモ)
+- [作成者](#作成者)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# 概要
+旅行の写真や、旅行中に入手したチケットなどをデジタルアルバムとして保存できるアプリです。
 
-## About Laravel
+写真・チケット・訪れた都市（地図上に📍）・ToDoリスト・日記を記録し、旅行の思い出をデジタルに保存できます。
+47都道府県を制覇しましょう！！
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+# デモ・スクリーンショット
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+# 使用技術
+- PHP8.5.12
+- Laravel 10
+- MySQL
+- React
+- JavaScript
+- HTML
+- CSS
+- Docker(Laravel sail)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+# 機能・特徴
+- 📷 写真、チケットやパンフレットをアップロードできる
+- 📝 旅行中のToDo、日記を書き残せる
+- 🗾 都道府県ごとに思い出を管理できる
+- 📖 1旅行中につき1見開きでデータを保存する
+- 📃 複数回訪れた場所はページが追加される
+- 📋 都道府県ごとのWishリストを作成できる
 
-## Learning Laravel
+# ER図
+![ER図](/docs/ER図.png)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+# 利用手順
+### 過去の記録の閲覧方法
+- index画面では都道府県が表示されている。
+- 訪れたことのある都道府県は、都道府県の形の中にユーザーが選択した写真を挿入することができる。
+- 都道府県を押すとその都道府県の記録一覧画面へ推移する。
+- 一覧画面から任意の記録を選択すると詳細画面へ推移する。
+- 1旅行につき1見開きずつ記録が表示される。
+- 写真は見開き1ページにつき4枚ずつ表示される。
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### 記録の新規作成方法
+- 都道府県の記録一覧画面の「✈　旅行を追加する」から新規作成画面へ推移する
+- 各項目を入力し、保存ボタンを押す
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+# 環境構築手順
 
-## Laravel Sponsors
+## 前提条件
+- Git
+- Docker Desktop
+- Docker Compose
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### リポジトリをクローン
+```bash
+git clone https://github.com/nara773work/HabitTracker
+```
 
-### Premium Partners
+### ディレクトリに移動
+```bash
+cd ディレクトリ名
+```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+### 環境変数を設定
+```bash
+cp .env.example .env
+```
 
-## Contributing
+### コンテナの起動
+```bash
+./vendor/bin/sail up -d
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### PHPの依存関係のインストール
+```bash
+./vendor/bin/sail composer install
+```
 
-## Code of Conduct
+### アプリケーションキーを作成
+```bash
+./vendor/bin/sail artisan key:generate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### JavaScriptの依存関係をインストール
+```bash
+./vendor/bin/sail npm install
+```
 
-## Security Vulnerabilities
+### DB作成・初期データ投入 
+```bash
+sail artisan migrate:fresh --seed
+```
+※初期データが不要な場合は以下のコマンドを実行してください
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+sail artisan migrate:fresh 
+```
 
-## License
+### Viteを起動
+```bash
+./vendor/bin/sail npm run dev
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### リンクを作成する
+```bash
+sail artisan storage:link
+```
+
+### コードの整列
+```bash
+sail pint
+```
+
+### URL
+以下のURLをブラウザで開き、ページが正常に表示されたら成功です。
+http://localhost/47memories
+
+### コンテナの停止
+```bash
+./vendor/bin/sail down
+```
+
+# 初期データ
+
+# 学習メモ
+### 学習したこと
+- 外部キーを付けるのは子テーブルのほう
+
+### 今後の改善予定
+
+# 作成者
+[奈良 那々美]-初心者エンジニア/ 作成期間:2026.12.03~12.25
+
