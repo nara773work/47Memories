@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('trip_id')
                 ->constrained()
-                ->deleteOnCasecade();
+                ->cascadeOnDelete();
             $table->string('path');
             $table->string('caption', 50)->nullable();
             $table->integer('sort');

@@ -14,7 +14,7 @@ class Prefecture extends Model
         'name',
     ];
 
-    public function trip(): hasMany
+    public function trips(): hasMany
     {
         return $this->hasMany(Trip::class);
     }

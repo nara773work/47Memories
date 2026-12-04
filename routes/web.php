@@ -42,8 +42,10 @@ Route::post('/trips/{trip}', [TripController::class, 'store'])
     ->name('trips.store');
 Route::put('/trips/{trip}', [TripController::class, 'update'])
     ->name('trips.update');
-Route::delete('/trips/{trip}', [TripController::class, 'mediaDestroy'])
-    ->name('trips.mediadelete');
+Route::delete('/trips/{trip}', [TripController::class, 'photoDestroy'])
+    ->name('trips.photodelete');
+Route::delete('/trips/{trip}', [TripController::class, 'memorabiliaDestroy'])
+    ->name('trips.memorabiliadelete');
 Route::delete('/trips/{trip}', [TripController::class, 'destroy'])
     ->name('trips.delete');
 

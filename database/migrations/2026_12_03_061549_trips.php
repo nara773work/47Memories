@@ -16,10 +16,10 @@ return new class extends Migration
             $table->foreignId('prefecture_id')
                 ->constrained()
                 ->restrictOnDelete();
-            $table->date('start_date')->nullable();
-            $table->date('end_date');
+            $table->date('start_date');
+            $table->date('end_date')->nullable();
             $table->string('title', 50);
-            $table->text('diary', 200);
+            $table->text('diary', 200)->nullable();
             $table->timestamps();
         });
     }
