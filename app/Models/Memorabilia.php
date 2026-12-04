@@ -21,5 +21,4 @@ class Memorabilia extends Model
     {
         return $this->belongsTo(Trip::class);
     }
-
 }

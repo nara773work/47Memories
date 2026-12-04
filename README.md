@@ -135,6 +135,7 @@ http://localhost/47memories
 # 学習メモ
 ### 学習したこと
 - 外部キーを付けるのは子テーブルのほう
+- 「create($request->validated())」で検証済みの値を使うという書き方になる
 
 ### 今後の改善予定
 
