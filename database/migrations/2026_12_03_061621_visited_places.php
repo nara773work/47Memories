@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('visited_places', function (Blueprint $table){
+        Schema::create('visited_places', function (Blueprint $table) {
             $table->id();
-            $table->string('place_name',100);
+            $table->string('place_name', 100);
             $table->integer('latitude');
             $table->integer('longitude');
             $table->integer('external_place_id');

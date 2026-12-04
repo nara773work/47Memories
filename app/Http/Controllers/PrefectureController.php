@@ -2,17 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-
 class PrefectureController extends Controller
 {
     /**
-     * 都道府県一覧画面
+     * 都道府県一覧画面を表示する
+     *
+     * 都道府県の初期データはPrefectureSeederに登録済み
      */
     public function index()
     {
-        $prefectures = Prefecture::withCount('trip_id')->get();
+        $prefectures = Prefecture::withCount('trips')->get();
 
-        return view('prefectures.index',compact('prefectures',));
+        return view('prefectures.index', compact('prefectures'));
     }
 }

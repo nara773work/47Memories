@@ -11,12 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('trip_todos', function (Blueprint $table){
+        Schema::create('trip_todos', function (Blueprint $table) {
             $table->id();
             $table->foreignId('trip_id')
                 ->constrained()
                 ->casecadeOnDelete();
-            $table->string('body',50);
+            $table->string('body', 50);
             $table->boolean('done')->default(false);
             $table->timestamps();
         });

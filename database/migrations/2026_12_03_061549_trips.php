@@ -11,15 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('trips', function (Blueprint $table){
+        Schema::create('trips', function (Blueprint $table) {
             $table->id();
             $table->foreignId('prefecture_id')
                 ->constrained()
                 ->restrictOnDelete();
             $table->date('start_date')->nullable();
             $table->date('end_date');
-            $table->string('title',50);
-            $table->text('diary',200);
+            $table->string('title', 50);
+            $table->text('diary', 200);
             $table->timestamps();
         });
     }

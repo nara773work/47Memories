@@ -6,17 +6,24 @@ use App\Models\Trip;
 
 class SaveTripMediaAction
 {
+    /**
+     * 新規保存、更新時の写真・チケット保存処理
+     */
+
+    // _invoke()はこのクラスのインスタンスを関数のように呼び出せるメソッド
     public function __invoke(
         Trip $trip,
         array $photos = [],
         array $memorabilia = [],
     ): void {
+        // その旅行に既に保存されている写真のうち、最大のsort値を調べる。
+        // まだ写真がなければnullなので-1+1より0になる。
         $photoSort = ($trip->photos()->max('sort') ?? -1) + 1;
 
         foreach ($photos as $photo) {
-            $path = $photo['file']->store(
+            $path = $photo['file']->store( // 自動でランダムなファイル名を割り当てるメソッド
                 "trips/{$trip->id}/photos",
-                'public'
+                'public' // storage/app/public以下に保存される
             );
 
             $trip->photos()->create([

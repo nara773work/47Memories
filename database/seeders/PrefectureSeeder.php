@@ -2,9 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\Prefecture;
+use Illuminate\Database\Seeder;
 
 class PrefectureSeeder extends Seeder
 {
@@ -26,7 +25,7 @@ class PrefectureSeeder extends Seeder
             '沖縄県',
         ];
 
-        foreach($names as $name){
+        foreach ($names as $name) {
             Prefecture::firstOrCreate(['name' => $name]);
         }
     }
