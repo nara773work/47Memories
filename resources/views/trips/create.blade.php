@@ -7,29 +7,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600&family=Zen+Old+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Klee+One:wght@400;600&family=Shippori+Mincho:wght@400;500;600&family=Zen+Old+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('css/trips.css') }}">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="{{ $homeUrl ?? url('/') }}"><span class="brand-mark">47</span><span>47Memories</span></a>
-    <nav class="nav" aria-label="メインナビゲーション">
-      <a href="{{ $prefectureIndexUrl ?? '#' }}">都道府県一覧</a>
-      <a href="{{ $wishlistUrl ?? '#' }}">行きたい場所</a>
-      <a class="active" href="{{ $tripIndexUrl ?? '#' }}">旅の記録</a>
-    </nav>
-    <a class="back-link" href="{{ $tripIndexUrl ?? '#' }}">一覧へ戻る</a>
-  </header>
+<x-header :prefecture="$prefecture" active="trips" />
 
   <main class="site-main form-main">
    @php($selectedPrefectureId = old('prefecture_id', $selectedPrefectureId ?? null))
-    <div class="crumbs"><a href="{{ $tripIndexUrl ?? '#' }}">旅の記録</a><span>/</span><span>新しい旅</span></div>
+    <div class="crumbs"><a href="{{ route('trip.index', ['prefecture' => $prefecture->id]) }}">旅の記録</a><span>/</span><span>新しい旅</span></div>
     <section class="form-heading">
       <p class="eyebrow">A NEW PAGE IN YOUR JOURNAL</p>
       <h1>旅を記録する</h1>
       <p>旅先のこと、見た景色、心に残ったことを綴りましょう。</p>
     </section>
 
-    <form class="trip-form" action="{{ $tripStoreUrl ?? '#' }}" method="POST" enctype="multipart/form-data">
+    <form class="trip-form" action="{{ route('trip.store', ['prefecture' => $prefecture->id]) }}" method="POST" enctype="multipart/form-data">
       @csrf
       <div class="form-section">
         <div class="form-section-heading"><span>01</span><div><h2>旅の基本情報</h2><p>いつ、どこへ行ったかを記録します。</p></div></div>
@@ -70,8 +63,12 @@
         </div>
       </div>
 
+      
       <div class="form-actions">
-        <a class="button button-light" href="{{ $tripIndexUrl ?? '#' }}">キャンセル</a>
+        <a class="button button-light"
+            href="{{ route('trip.index', ['prefecture' => $prefecture->id]) }}">
+                キャンセル
+        </a>
         <button class="button button-dark" type="submit">旅の記録を保存 <span>↗</span></button>
       </div>
     </form>

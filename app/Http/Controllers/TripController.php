@@ -32,22 +32,29 @@ class TripController extends Controller
             ->orderBy('start_date', 'desc')
             ->get();
 
-        return view('trips.index', compact('prefecture', 'trips'));
+        return view('trips.index', compact('prefecture','trips'));
     }
 
     /**
      * 旅行ごとの詳細画面
      */
-    public function show(Trip $trip)
+    public function show(Prefecture $prefecture, Trip $trip)
     {
         $trip->load([
             'photos',
             'memorabilia',
-            'visitedPlaces',
-            'todos',
         ]);
 
-        return view('trips.show', compact('trip'));
+        
+        $photos = $trip->photos()
+            ->paginate(4)
+            ->withQueryString();
+
+        $tripTodos = $trip->tripTodos()->get();
+
+        return view('trips.show', compact('prefecture','trip','photos','tripTodos'));
+
+        dd($trips);
     }
 
     /**
@@ -83,7 +90,11 @@ class TripController extends Controller
         $action($trip, $photos, $memorabilia);
 
         return redirect()
-            ->route('trips.show', $trip)
+            ->route('trip.show',[
+                'prefecture' => $prefecture, 
+                'trip' => $trip 
+                ]
+                )
             ->with('message', '旅行記録を作成しました📚');
     }
 
@@ -118,7 +129,7 @@ class TripController extends Controller
         $action($trip, $photos, $memorabilia);
 
         return redirect()
-            ->route('trips.show', $trip)
+            ->route('trip.show', $trip)
             ->with('message', '旅行記録を更新しました📚');
     }
 
@@ -131,7 +142,7 @@ class TripController extends Controller
         $photo->delete();
 
         return redirect()
-            ->route('trips.show', $trip)
+            ->route('trip.show', $trip)
             ->with('message', '写真を削除しました📷');
     }
 
@@ -144,7 +155,7 @@ class TripController extends Controller
         $memorabilia->delete();
 
         return redirect()
-            ->route('trips.show', $trip)
+            ->route('trip.show', $trip)
             ->with('message', 'チケット類を削除しました🎫');
     }
 
@@ -159,7 +170,7 @@ class TripController extends Controller
         $action($trip);
 
         return redirect()
-            ->route('trips.index', $prefecture)
+            ->route('trip.index', $prefecture)
             ->with('message', '旅行記録を削除しました📚');
     }
 }

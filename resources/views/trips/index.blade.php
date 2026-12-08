@@ -7,25 +7,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600&family=Zen+Old+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Klee+One:wght@400;600&family=Shippori+Mincho:wght@400;500;600&family=Zen+Old+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('css/trips.css') }}">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="{{ $homeUrl ?? url('/') }}"><span class="brand-mark">47</span><span>47Memories</span></a>
-    <nav class="nav" aria-label="メインナビゲーション">
-      <a href="{{ route('prefecture.index') }}">都道府県一覧</a>
-      <a href="{{ route('prefecture.wish') }}">{{ $prefecture->name}}の行きたい場所リスト</a>
-        @foreach ($trips as $trip)
-            <a class="active" href="{{ route('trip.show', [
-                'prefecture' => $prefecture->id,
-                'trip' => $trip->id
-                ]) }}">
-                    旅の記録
-            </a>
-        @endforeach
-    </nav>
-    <a class="back-link" href="{{ $tripCreateUrl ?? '#' }}">＋ 新しい旅</a>
-  </header>
+<x-header :prefecture="$prefecture" active="trips" />
 
   <main class="site-main">
     <section class="page-heading">
@@ -34,7 +20,7 @@
         <h1>{{ $prefecture->name}}旅行一覧</h1>
         <p class="page-lead">訪れた場所と、忘れたくない景色を。</p>
       </div>
-      <a class="button button-dark" href="{{ route('trip.create') }}">旅を記録する <span>↗</span></a>
+      <a class="button button-dark" href="{{ route('trip.create', ['prefecture' => $prefecture->id]) }}">旅を記録する <span>↗</span></a>
     </section>
 
     <section class="filter-bar" aria-label="旅行記録の絞り込み">
@@ -44,7 +30,7 @@
     <section class="trip-grid" aria-label="旅行記録一覧">
       @forelse($trips as $trip)
         <article class="trip-card">
-          <a class="trip-card-link" href="{{ route('trip.show',['prefecture' => $prefecture->id,'trip' => $trips->id]) }}">
+          <a class="trip-card-link" href="{{ route('trip.show',['prefecture' => $prefecture->id,'trip' => $trip->id]) }}">
             <div class="trip-card-image">
               @if($trip->photos->isNotEmpty())
                 <img src="{{ asset('storage/' . $trip->photos->first()->path) }}" alt="{{ $trip->title }}" loading="lazy">
@@ -59,7 +45,7 @@
                 @isset($trip->end_date)<span>— {{ optional($trip->end_date)->format('Y.m.d') ?? $trip->end_date }}</span>@endisset
               </div>
               <h2>{{ $trip->title }}</h2>
-              <p>{{ IlluminateSupportStr::limit(strip_tags($trip->diary ?? ''), 76) }}</p>
+              {{ \Illuminate\Support\Str::limit(strip_tags($trip->diary ?? ''), 76) }}
               <span class="card-link-label">READ JOURNAL <span aria-hidden="true">↗</span></span>
             </div>
           </a>

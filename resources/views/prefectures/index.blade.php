@@ -49,7 +49,7 @@
             @forelse($prefectures as $prefecture)
                 <a
                     class="prefecture-card"
-                    href="{{ route('trip.index', $prefecture) }}"
+                    href="{{ route('trip.index', ['prefecture' => $prefecture->id]) }}"
                 >
                     <span class="card-number">
                         {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}

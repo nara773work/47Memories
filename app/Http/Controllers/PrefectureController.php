@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\Prefecture;
 
 class PrefectureController extends Controller
 {
@@ -14,5 +15,12 @@ class PrefectureController extends Controller
         $prefectures = Prefecture::withCount('trips')->get();
 
         return view('prefectures.index', compact('prefectures'));
+    }
+
+    public function wish(Prefecture $prefecture)
+    {
+        $prefectureWish = $prefecture->prefectureWish()->get();
+
+        return view('prefectures.index', compact('prefectureWish'));
     }
 }
