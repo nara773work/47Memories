@@ -16,7 +16,7 @@ class SaveTripMediaAction
 
         foreach ($photos as $photo) {
             // photos[] で送信されたファイル
-            if (!$photo instanceof UploadedFile) {
+            if (! $photo instanceof UploadedFile) {
                 continue;
             }
 
@@ -27,9 +27,10 @@ class SaveTripMediaAction
 
             $trip->photos()->create([
                 'path' => $path,
-                'caption' => $photo->getClientOriginalName(),
+                'caption' => now()->format('Y:m:d'),
                 'sort' => $photoSort++,
             ]);
+
         }
 
         $memorabiliaSort = ($trip->memorabilia()->max('sort') ?? -1) + 1;
@@ -40,7 +41,7 @@ class SaveTripMediaAction
                 ? $item
                 : (is_array($item) ? ($item['file'] ?? null) : null);
 
-            if (!$file instanceof UploadedFile) {
+            if (! $file instanceof UploadedFile) {
                 continue;
             }
 
@@ -55,9 +56,10 @@ class SaveTripMediaAction
 
             $trip->memorabilia()->create([
                 'path' => $path,
-                'caption' => $caption,
+                'caption' => now()->format('Y:m:d'),
                 'sort' => $memorabiliaSort++,
             ]);
+
         }
     }
 }

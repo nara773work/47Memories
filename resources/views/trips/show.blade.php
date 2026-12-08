@@ -25,34 +25,47 @@
         </div>
 
         <section class="travel-hero">
-            <div class="travel-hero-copy">
-                <p class="travel-eyebrow">A JOURNAL OF {{ strtoupper($prefecture->name) }}</p>
+    <div class="travel-hero-copy">
+        <p class="travel-eyebrow">
+            A JOURNAL OF {{ strtoupper($prefecture->name) }}
+        </p>
 
-                <div class="travel-meta">
-                    <span class="travel-prefecture">{{ $prefecture->name }}</span>
-                    <span>
-                        @if ($trip->start_date)
-                            {{ \Illuminate\Support\Carbon::parse($trip->start_date)->format('Y.m.d') }}
-                        @endif
+        <div class="travel-meta">
+            <span class="travel-prefecture">{{ $prefecture->name }}</span>
+            <span>
+                @if ($trip->start_date)
+                    {{ \Illuminate\Support\Carbon::parse($trip->start_date)->format('Y.m.d') }}
+                @endif
 
-                        @if ($trip->end_date)
-                            — {{ \Illuminate\Support\Carbon::parse($trip->end_date)->format('Y.m.d') }}
-                        @endif
-                    </span>
-                </div>
+                @if ($trip->end_date)
+                    — {{ \Illuminate\Support\Carbon::parse($trip->end_date)->format('Y.m.d') }}
+                @endif
+            </span>
+        </div>
 
-                <h1>{{ $trip->title }}</h1>
-                <p class="travel-lead">見た景色、歩いた道、心に残ったこと。</p>
-            </div>
+        <h1>{{ $trip->title }}</h1>
+        <p class="travel-lead">見た景色、歩いた道、心に残ったこと。</p>
+    </div>
 
-        </section>
+    <a
+        class="travel-edit-button"
+        href="{{ route('trip.edit', ['trip' => $trip->id]) }}"
+    >
+        <span aria-hidden="true">✎</span>
+        記録を編集
+    </a>
+</section>
 
         <div class="memory-layout">
             <section class="memory-album">
                 <div class="memory-section-heading">
-                    <div>
-                        <p class="memory-kicker">01 / THE ALBUM</p>
-                        <h2>アルバム📷</h2>
+                    <div class="album-index" aria-label="アルバムのインデックス">
+                        <span class="index-tab index-tab-all">ALL</span>
+                            @foreach ($photoCategories as $category)
+                                <span class="index-tab">
+                                    {{ $category->name }}
+                                </span>
+                            @endforeach
                     </div>
                     <span class="memory-count">{{ $photos->total() }} PHOTOS</span>
                 </div>
@@ -70,10 +83,37 @@
                                         >
                                     </div>
 
-                                    <figcaption class="album-caption">
-                                        <span aria-hidden="true">✎</span>
-                                        {{ $photo->caption ?: 'この日の思い出' }}
-                                    </figcaption>
+                                    <form
+                                        class="photo-caption-form"
+                                        action="{{ route('trip.photo.caption', [
+                                            'trip' => $trip->id,
+                                            'photo' => $photo->id,
+                                        ]) }}"
+                                        method="POST"
+                                    >
+                                        @csrf
+                                        @method('PATCH')
+
+                                        <label class="sr-only" for="caption-{{ $photo->id }}">
+                                            写真のキャプション
+                                        </label>
+
+                                        <input
+                                            id="caption-{{ $photo->id }}"
+                                            class="photo-caption-input"
+                                            type="text"
+                                            name="caption"
+                                            value="{{ $photo->caption }}"
+                                            maxlength="50"
+                                            placeholder="この写真の思い出を書く"
+                                        >
+
+                                        <button class="photo-caption-save" type="submit">保存</button>
+
+                                        @error('caption')
+                                            <small class="field-error">{{ $message }}</small>
+                                        @enderror
+                                    </form>
                                 </figure>
                             @empty
                                 <p class="album-empty">写真を添えると、旅のページができあがります。</p>
@@ -135,7 +175,7 @@
                                 <figcaption>{{ $item->caption ?: '旅のかけら' }}</figcaption>
                             </figure>
                         @empty
-                            <p class="memory-note">チケットや旅のかけらは、ここに並びます。</p>
+                            <p class="memory-note">旅のかけらは、ここに並びます。</p>
                         @endforelse
                     </div>
                     <nav class="album-controls" aria-label="アルバムのページ送り">
@@ -176,7 +216,7 @@
                         @forelse($tripTodos as $todo)
                             <li>{{$todo->body}}</li>                            
                         @empty
-                            <li>おこなったことを思い出したら記録してくださいね</li>
+                            <li>旅の思い出をリスト化しましょう</li>
                         @endforelse
                     </ul>
                 </section>
@@ -185,7 +225,7 @@
             {{-- 日記 --}}
             <section class="memory-card memory-diary">
                 <p class="memory-kicker">04 / MY JOURNAL</p>
-                <h2>旅の日記</h2>
+                <h2>旅の日記✎</h2>
 
                 <div class="diary-paper">
                     @if ($trip->diary)
@@ -194,13 +234,13 @@
                         <p class="memory-note">この旅の日記はまだありません。</p>
                     @endif
                 </div>
-                <p class="diary-sign">記憶をページに綴じて。 ✎</p>
+                <p class="diary-sign">記憶をページに綴じて。</p>
             </section>
 
             {{-- 地図・場所 --}}
             <section class="memory-card memory-map">
                 <p class="memory-kicker">05 / PLACES</p>
-                <h2>歩いたところ</h2>
+                <h2>歩いた軌跡🐾</h2>
 
                 <div class="map-art" aria-label="地図のイメージ">
                     <span class="map-road map-road-one"></span>

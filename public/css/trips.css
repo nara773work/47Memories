@@ -1403,3 +1403,964 @@ a.album-turn:hover {
     animation: none;
   }
 }
+
+/* タイトル枠をコンパクトに、丸みのある形に */
+.travel-hero {
+  width: min(920px, 100%);
+  min-height: 0;
+  margin: 24px auto 30px;
+  padding: 24px clamp(22px, 4vw, 40px);
+  border-radius: 28px 12px 26px 12px;
+  transform: rotate(-.45deg);
+  box-shadow: 4px 7px 0 rgb(193 174 130 / 18%);
+}
+
+.travel-hero::before {
+  top: -42px;
+  right: 105px;
+  width: 155px;
+  height: 85px;
+}
+
+.travel-hero::after {
+  right: 24px;
+  bottom: -66px;
+  width: 105px;
+  height: 105px;
+}
+
+/* ページ全体をコルクボード風に */
+.memory-layout {
+  position: relative;
+  gap: 27px 25px;
+  padding: 28px;
+  border: 9px solid #9e704a;
+  border-radius: 12px;
+  background-color: #bd9168;
+  background-image:
+    radial-gradient(circle at 12px 9px, rgb(87 54 31 / 13%) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 5px 17px, rgb(255 235 196 / 16%) 0 1px, transparent 1.8px),
+    radial-gradient(ellipse at 50% 0%, rgb(255 230 186 / 18%), transparent 70%);
+  background-size: 23px 21px, 29px 27px, 100% 100%;
+  box-shadow:
+    inset 0 0 0 2px rgb(255 238 207 / 18%),
+    0 12px 28px rgb(76 51 31 / 20%);
+}
+
+/* 紙カードにも少し大きめの傾きをつける */
+.memory-album {
+  transform: rotate(-1.2deg);
+  transition: transform .25s ease;
+}
+
+.memory-ticket {
+  transform: rotate(1.7deg);
+  transition: transform .25s ease;
+}
+
+.memory-todo {
+  transform: rotate(-1.5deg);
+  transition: transform .25s ease;
+}
+
+.memory-diary {
+  transform: rotate(1.2deg);
+  transition: transform .25s ease;
+}
+
+.memory-map {
+  transform: rotate(-1.4deg);
+  transition: transform .25s ease;
+}
+
+.memory-album:hover,
+.memory-ticket:hover,
+.memory-todo:hover,
+.memory-diary:hover,
+.memory-map:hover {
+  transform: rotate(0) translateY(-3px);
+}
+
+/* マスキングテープをピンに変更 */
+.memory-card::before {
+  top: -7px;
+  left: 50%;
+  width: 3px;
+  height: 17px;
+  border-radius: 2px;
+  background: linear-gradient(#777064, #c9bda5);
+  box-shadow: 0 2px 2px rgb(40 30 20 / 22%);
+  transform: translateX(-50%) rotate(8deg);
+}
+
+.memory-card::after {
+  position: absolute;
+  z-index: 2;
+  top: -13px;
+  left: calc(50% - 6px);
+  width: 13px;
+  height: 13px;
+  border: 1px solid rgb(126 75 57 / 55%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f6c5a4, #bd654b 72%);
+  content: "";
+  box-shadow: 0 2px 3px rgb(48 31 21 / 25%);
+}
+
+/* 写真もピンで留める */
+.album-photo-frame::before {
+  top: 4px;
+  left: 50%;
+  width: 2px;
+  height: 13px;
+  border-radius: 2px;
+  background: #8b8170;
+  transform: translateX(-50%) rotate(7deg);
+}
+
+.album-photo-frame::after {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: calc(50% - 5px);
+  width: 11px;
+  height: 11px;
+  border: 1px solid rgb(126 75 57 / 55%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f6c5a4, #bd654b 72%);
+  content: "";
+  box-shadow: 0 2px 3px rgb(48 31 21 / 25%);
+}
+
+/* 日記の飾りはピンと重ならないよう、サイン横に移動 */
+.memory-diary::after {
+  display: none;
+}
+
+.diary-sign::after {
+  display: inline-block;
+  width: 34px;
+  height: 14px;
+  margin-left: 8px;
+  border: 1px solid rgb(184 117 90 / 35%);
+  border-radius: 50%;
+  content: "";
+  transform: rotate(-14deg);
+  vertical-align: middle;
+}
+
+/* アルバムのインデックスタブ */
+.album-index {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: end;
+  gap: 6px;
+  margin: 0 0 -1px 18px;
+}
+
+.index-tab {
+  min-width: 58px;
+  padding: 5px 10px 6px;
+  border: 1px solid rgb(93 67 43 / 20%);
+  border-bottom: 0;
+  border-radius: 9px 9px 0 0;
+  color: #65543f;
+  text-align: center;
+  font: 10px/1.4 var(--hand);
+  box-shadow: 1px -2px 4px rgb(70 47 28 / 8%);
+}
+
+.index-tab-all {
+  background: #fffdf7;
+  transform: rotate(-2deg);
+}
+
+.index-tab-food {
+  background: #e8c98c;
+  transform: rotate(1.5deg);
+}
+
+.index-tab-stay {
+  background: #d8c8a8;
+  transform: rotate(-1deg);
+}
+
+.index-tab-place {
+  background: #c7cfad;
+  transform: rotate(2deg);
+}
+
+/* 写真をもう少し自由に散らす */
+.album-photo:nth-child(4n + 1) {
+  transform: rotate(-4deg) translateY(5px);
+}
+
+.album-photo:nth-child(4n + 2) {
+  transform: rotate(3.5deg) translateY(15px);
+}
+
+.album-photo:nth-child(4n + 3) {
+  transform: rotate(2.5deg) translateY(-3px);
+}
+
+.album-photo:nth-child(4n) {
+  transform: rotate(-3deg) translateY(10px);
+}
+
+@media (max-width: 760px) {
+  .memory-layout {
+    gap: 22px;
+    padding: 18px;
+    border-width: 6px;
+  }
+
+  .travel-hero {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .memory-layout {
+    padding: 13px;
+  }
+
+  .album-index {
+    gap: 4px;
+    margin-left: 9px;
+  }
+
+  .index-tab {
+    min-width: 0;
+    padding-inline: 8px;
+    font-size: 9px;
+  }
+}
+
+/* ページ全体を手帳の紙に */
+body {
+  background: #eee9dd;
+}
+
+.travel-main {
+  position: relative;
+  width: min(1120px, calc(100% - 40px));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 26px clamp(24px, 5vw, 56px) 56px;
+  border-right: 1px solid #e1d8c8;
+  border-left: 1px solid #e1d8c8;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 38px,
+      rgb(190 126 104 / 18%) 39px,
+      transparent 40px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      #fffdf7 0,
+      #fffdf7 31px,
+      rgb(190 176 148 / 15%) 32px
+    );
+  box-shadow: 0 0 28px rgb(76 63 43 / 8%);
+}
+
+/* コルクボードを取り除く */
+.memory-layout {
+  gap: 27px 25px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* タイトルを紙のラベル風に */
+.travel-hero {
+  width: min(920px, 100%);
+  min-height: 0;
+  margin: 24px auto 30px;
+  padding: 23px clamp(22px, 4vw, 40px);
+  border: 1px solid #e4dac5;
+  border-radius: 14px 5px 14px 5px;
+  background: rgb(250 245 230 / 94%);
+  box-shadow: 3px 5px 0 rgb(193 174 130 / 14%);
+}
+
+/* 大きな丸・楕円の飾りを消す */
+.travel-hero::before,
+.travel-hero::after,
+.memory-album::after,
+.memory-section-heading h2::after,
+.memory-card h2::after,
+.memory-diary::after,
+.diary-sign::after {
+  display: none;
+}
+
+/* 47のマークは円で囲まず、文字だけ残す */
+.travel-hero-mark {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: rotate(5deg);
+}
+
+/* 各ブロックを手帳の紙片に */
+.memory-album,
+.memory-card {
+  border: 1px solid #e5dccb;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      #fffdf8 0,
+      #fffdf8 30px,
+      rgb(190 176 148 / 13%) 31px
+    );
+  box-shadow: 2px 5px 12px rgb(76 63 43 / 8%);
+}
+
+/* マステは使わず、ピンで留める */
+.memory-card::before {
+  top: -7px;
+  left: 50%;
+  width: 3px;
+  height: 17px;
+  border-radius: 2px;
+  background: linear-gradient(#777064, #c9bda5);
+  box-shadow: 0 2px 2px rgb(40 30 20 / 22%);
+  transform: translateX(-50%) rotate(8deg);
+}
+
+.memory-card::after {
+  position: absolute;
+  z-index: 2;
+  top: -13px;
+  left: calc(50% - 6px);
+  width: 13px;
+  height: 13px;
+  border: 1px solid rgb(126 75 57 / 55%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f6c5a4, #bd654b 72%);
+  content: "";
+  box-shadow: 0 2px 3px rgb(48 31 21 / 25%);
+}
+
+/* アルバムページもノート風の罫線に */
+.album-paper {
+  border-color: #e5dccb;
+  border-radius: 2px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 24px,
+      rgb(190 126 104 / 16%) 25px,
+      transparent 26px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      #fffdf8 0,
+      #fffdf8 30px,
+      rgb(190 176 148 / 16%) 31px
+    );
+  box-shadow: inset 0 0 16px rgb(111 91 57 / 4%);
+}
+
+/* 写真をピンで留める */
+.album-photo-frame::before {
+  top: 4px;
+  left: 50%;
+  width: 2px;
+  height: 13px;
+  border-radius: 2px;
+  background: #8b8170;
+  transform: translateX(-50%) rotate(7deg);
+}
+
+.album-photo-frame::after {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: calc(50% - 5px);
+  width: 11px;
+  height: 11px;
+  border: 1px solid rgb(126 75 57 / 55%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f6c5a4, #bd654b 72%);
+  content: "";
+  box-shadow: 0 2px 3px rgb(48 31 21 / 25%);
+}
+
+/* ページ送りボタンを丸から角丸に */
+.album-turn {
+  border-radius: 8px;
+}
+
+.travel-prefecture {
+  border-radius: 6px;
+}
+
+/* 少し大きめの傾きで紙を重ねた感じに */
+.memory-album {
+  transform: rotate(-1.2deg);
+}
+
+.memory-ticket {
+  transform: rotate(1.7deg);
+}
+
+.memory-todo {
+  transform: rotate(-1.5deg);
+}
+
+.memory-diary {
+  transform: rotate(1.2deg);
+}
+
+.memory-map {
+  transform: rotate(-1.4deg);
+}
+
+/* 写真をアルバムに散らす */
+.album-photo:nth-child(4n + 1) {
+  transform: rotate(-4deg) translateY(5px);
+}
+
+.album-photo:nth-child(4n + 2) {
+  transform: rotate(3.5deg) translateY(15px);
+}
+
+.album-photo:nth-child(4n + 3) {
+  transform: rotate(2.5deg) translateY(-3px);
+}
+
+.album-photo:nth-child(4n) {
+  transform: rotate(-3deg) translateY(10px);
+}
+
+@media (max-width: 760px) {
+  .travel-main {
+    width: calc(100% - 20px);
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .travel-main {
+    width: calc(100% - 12px);
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .memory-layout {
+    gap: 22px;
+  }
+}
+
+/* カード内の罫線模様をなくして、文字を読みやすくする */
+.memory-album,
+.memory-card {
+  border-color: #dfd4c0;
+  background: #fffefa;
+  box-shadow: 2px 5px 12px rgb(76 63 43 / 9%);
+}
+
+/* カード見出しと本文のコントラスト・余白 */
+.memory-card {
+  padding: 28px 24px 24px;
+}
+
+.memory-section-heading {
+  margin-bottom: 20px;
+}
+
+.memory-section-heading h2,
+.memory-card h2 {
+  color: #40372e;
+  font-size: 21px;
+}
+
+.memory-kicker {
+  color: #887252;
+  font-size: 9px;
+  letter-spacing: .13em;
+}
+
+.memory-note,
+.ticket-item figcaption,
+.map-caption {
+  color: #625749;
+  line-height: 1.9;
+}
+
+/* アルバムページは無地にして、中央の綴じ目だけ薄く残す */
+.album-paper {
+  background:
+    linear-gradient(
+      90deg,
+      transparent 49.8%,
+      rgb(150 130 96 / 8%) 50%,
+      transparent 50.5%
+    ),
+    #fffefa;
+}
+
+/* 写真キャプションを少し濃く、読みやすく */
+.album-caption {
+  color: #514638;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* チェック項目をゆったり表示 */
+.memory-checklist {
+  margin-top: 16px;
+}
+
+.memory-checklist li {
+  padding: 10px 2px;
+  border-bottom-color: #e8dfcf;
+  color: #514638;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* 日記は罫線を薄く、文字を濃く */
+.diary-paper {
+  border-color: #e4dac5;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 18px,
+      rgb(190 126 104 / 18%) 19px,
+      transparent 20px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      #fffefa 0,
+      #fffefa 31px,
+      #eee7d8 32px
+    );
+}
+
+.diary-paper p {
+  color: #493f34;
+  font-size: 13px;
+  line-height: 2.15;
+}
+
+/* 地図の背景とラベルを見やすく */
+.map-art {
+  border-color: #ded3bf;
+  background-color: #f5f1e8;
+}
+
+.map-label {
+  border: 1px solid #e5dac6;
+  color: #493f34;
+  box-shadow: 0 2px 5px rgb(76 63 43 / 10%);
+}
+
+/* チケット一覧の空表示も読みやすく */
+.ticket-grid > .memory-note {
+  grid-column: 1 / -1;
+  margin: 4px 0;
+  padding: 12px;
+  border: 1px dashed #d8c9a8;
+  background: #fbf7ed;
+}
+
+/* 小さい画面ではカード内の余白を調整 */
+@media (max-width: 480px) {
+  .memory-card {
+    padding: 25px 17px 19px;
+  }
+
+  .memory-section-heading h2,
+  .memory-card h2 {
+    font-size: 19px;
+  }
+}
+
+.travel-hero {
+  gap: 24px;
+}
+
+.travel-edit-button {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border: 1px solid #cfc1a3;
+  border-radius: 8px 3px 8px 3px;
+  background: #fffdf7;
+  color: #665844;
+  box-shadow: 2px 3px 0 rgb(193 174 130 / 22%);
+  font: 11px/1.4 var(--hand);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.travel-edit-button span {
+  color: #a96e54;
+  font-size: 14px;
+}
+
+.travel-edit-button:hover {
+  background: #f5edcf;
+  box-shadow: 3px 5px 0 rgb(193 174 130 / 24%);
+  transform: translateY(-2px) rotate(-2deg);
+}
+
+@media (max-width: 560px) {
+  .travel-hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .travel-edit-button {
+    align-self: flex-end;
+  }
+}
+
+/* 新規作成画面を詳細画面の紙カードに合わせる */
+.journal-form {
+  display: grid;
+  gap: 20px;
+  border-top: 0;
+}
+
+.journal-form-card {
+  padding: 25px;
+  border: 1px solid #e4dac5;
+  background: #fffefa;
+  box-shadow: 2px 5px 12px rgb(76 63 43 / 8%);
+  transform: rotate(-.25deg);
+}
+
+.journal-form-card:nth-child(even) {
+  transform: rotate(.3deg);
+}
+
+.journal-form .form-section-heading {
+  margin-bottom: 20px;
+}
+
+.photo-preview-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 0 28px;
+}
+
+.photo-preview-card {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 13px;
+  padding: 12px;
+  border: 1px solid #e4dac5;
+  background: #fffdf7;
+  box-shadow: 1px 3px 8px rgb(76 63 43 / 8%);
+}
+
+.photo-preview-card > img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  transform: rotate(-2deg);
+}
+
+.photo-preview-details {
+  min-width: 0;
+  display: grid;
+  gap: 9px;
+}
+
+.photo-preview-name {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: #514739;
+  font: 11px/1.5 var(--sans);
+}
+
+.photo-preview-details .field {
+  gap: 4px;
+}
+
+.photo-preview-details .field select,
+.photo-preview-details .field input {
+  min-height: 34px;
+  padding: 6px 8px;
+  font-size: 11px;
+}
+
+.featured-photo-label {
+  color: #665b4c;
+  font: 11px/1.5 var(--hand);
+}
+
+.photo-order-controls {
+  display: flex;
+  gap: 7px;
+}
+
+.photo-order-controls button,
+.add-todo-button {
+  padding: 6px 10px;
+  border: 1px solid #d7ccb5;
+  border-radius: 5px;
+  background: #fffdf7;
+  color: #665844;
+  font: 10px/1.4 var(--sans);
+  cursor: pointer;
+}
+
+.photo-order-controls button:hover,
+.add-todo-button:hover {
+  background: #f5edcf;
+}
+
+.photo-order-controls button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.todo-input-list {
+  display: grid;
+  gap: 12px;
+  padding-left: 28px;
+}
+
+.todo-input-row {
+  max-width: 100%;
+}
+
+.add-todo-button {
+  margin: 15px 0 0 28px;
+  padding: 9px 13px;
+  font-family: var(--hand);
+}
+
+@media (max-width: 650px) {
+  .journal-form-card {
+    padding: 20px 16px;
+  }
+
+  .photo-preview-list {
+    grid-template-columns: 1fr;
+    margin-left: 0;
+  }
+
+  .todo-input-list {
+    padding-left: 0;
+  }
+
+  .add-todo-button {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .photo-preview-card {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 10px;
+    padding: 9px;
+  }
+
+  .photo-preview-card > img {
+    width: 76px;
+    height: 76px;
+  }
+}
+
+/* 基本情報：タイトルは全幅、日付は横並び */
+.journal-form .form-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 18px;
+  padding-left: 0;
+}
+
+.journal-form .form-fields > .field-wide {
+  grid-column: 1 / -1;
+  margin-left: 0;
+}
+
+.journal-form .field-date-row {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+}
+
+.journal-form .date-separator {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .journal-form .form-fields,
+  .journal-form .field-date-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.edit-main {
+  max-width: 920px;
+}
+
+.edit-photo-list {
+  display: grid;
+  gap: 14px;
+}
+
+.edit-photo-card {
+  display: grid;
+  grid-template-columns: minmax(130px, 220px) minmax(0, 1fr);
+  gap: 18px;
+  padding: 15px;
+  border: 1px solid #e4dac5;
+  background: #fffefa;
+  box-shadow: 2px 4px 10px rgb(76 63 43 / 7%);
+}
+
+.edit-photo-image {
+  width: 100%;
+  aspect-ratio: 1.25;
+  object-fit: cover;
+  transform: rotate(-1deg);
+}
+
+.edit-photo-fields {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 12px;
+  align-content: start;
+}
+
+.edit-photo-fields .field:nth-child(2),
+.edit-photo-fields .field:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+.featured-photo-label {
+  grid-column: 1 / -1;
+  color: #514638;
+  font: 12px/1.6 var(--hand);
+}
+
+.add-photos-field {
+  margin-top: 20px;
+}
+
+.edit-empty-note {
+  padding: 20px;
+  border: 1px dashed #d8c9a8;
+  background: #fbf7ed;
+  color: #756b5d;
+  font: 12px/1.8 var(--hand);
+}
+
+@media (max-width: 600px) {
+  .edit-photo-card {
+    grid-template-columns: 1fr;
+  }
+
+  .edit-photo-image {
+    max-width: 260px;
+  }
+
+  .edit-photo-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .edit-photo-fields .field,
+  .featured-photo-label {
+    grid-column: auto;
+  }
+}
+
+/* 写真のピンをマスキングテープに変更 */
+.album-photo-frame {
+  overflow: visible;
+}
+
+.album-photo-frame::before {
+  top: -7px;
+  left: 50%;
+  width: 58px;
+  height: 16px;
+  border: 0;
+  border-radius: 2px;
+  background: rgb(234 219 159 / 82%);
+  content: "";
+  transform: translateX(-50%) rotate(-3deg);
+  box-shadow: 0 1px 3px rgb(76 63 43 / 10%);
+}
+
+.album-photo-frame::after {
+  display: none;
+}
+
+/* 写真のすぐ下でキャプションを編集 */
+.photo-caption-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px;
+  margin: 8px 2px 0;
+}
+
+.photo-caption-input {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 4px;
+  border: 0;
+  border-bottom: 1px dashed #cfc1a3;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: #514638;
+  font: 12px/1.6 var(--hand);
+}
+
+.photo-caption-input::placeholder {
+  color: #a69a86;
+}
+
+.photo-caption-input:focus {
+  border-bottom-color: #a87961;
+  box-shadow: 0 1px 0 rgb(168 121 97 / 20%);
+}
+
+.photo-caption-save {
+  padding: 5px 9px;
+  border: 1px solid #d9cdae;
+  border-radius: 5px;
+  background: #fffdf7;
+  color: #665844;
+  font: 10px/1.4 var(--hand);
+  cursor: pointer;
+}
+
+.photo-caption-save:hover {
+  background: #f5edcf;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.memory-diary::after {
+  display: block;
+}

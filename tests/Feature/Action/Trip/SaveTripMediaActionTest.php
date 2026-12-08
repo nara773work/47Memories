@@ -40,7 +40,7 @@ class SaveTripMediaActionTest extends TestCase
             ],
         ];
 
-        $action = new SaveTripMediaAction();
+        $action = new SaveTripMediaAction;
         $action($trip, $photos, $memorabilia);
 
         $photo = $trip->photos()->firstOrFail();
@@ -71,7 +71,7 @@ class SaveTripMediaActionTest extends TestCase
             'sort' => 4,
         ]);
 
-        $action = new SaveTripMediaAction();
+        $action = new SaveTripMediaAction;
 
         $action($trip, [
             [
@@ -99,7 +99,7 @@ class SaveTripMediaActionTest extends TestCase
             'title' => '大阪旅行',
         ]);
 
-        $action = new SaveTripMediaAction();
+        $action = new SaveTripMediaAction;
 
         $action($trip, [], []);
 

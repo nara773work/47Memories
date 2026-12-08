@@ -2,24 +2,25 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Support\Facades\Storage;
-use App\UseCases\Trip\DeleteTripMediaAction;
-use App\UseCases\Trip\SaveTripMediaAction;
 use App\Http\Requests\TripRequest;
 use App\Models\Memorabilia;
 use App\Models\Photo;
+use App\Models\PhotoCategory;
 use App\Models\Prefecture;
 use App\Models\Trip;
+use App\UseCases\Trip\DeleteTripMediaAction;
+use App\UseCases\Trip\SaveTripMediaAction;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Http\Request;
 
 /**
  * 旅行記録に関するCRUD
  * 以下の操作を実装済み
- * 
+ *
  * 旅行日にち、旅行タイトル、日記の追加
  * 写真・チケット類のアップロード（Actionに分離）
  * 旅行記録の削除
  * 写真・チケット類の削除
- * 
  */
 class TripController extends Controller
 {
@@ -32,7 +33,7 @@ class TripController extends Controller
             ->orderBy('start_date', 'desc')
             ->get();
 
-        return view('trips.index', compact('prefecture','trips'));
+        return view('trips.index', compact('prefecture', 'trips'));
     }
 
     /**
@@ -45,16 +46,16 @@ class TripController extends Controller
             'memorabilia',
         ]);
 
-        
         $photos = $trip->photos()
+            ->with('photoCategory')
             ->paginate(4)
             ->withQueryString();
 
         $tripTodos = $trip->tripTodos()->get();
 
-        return view('trips.show', compact('prefecture','trip','photos','tripTodos'));
+        $photoCategories = PhotoCategory::orderBy('id')->get();
 
-        dd($trips);
+        return view('trips.show', compact('prefecture', 'trip', 'photos', 'tripTodos', 'photoCategories'));
     }
 
     /**
@@ -63,7 +64,9 @@ class TripController extends Controller
      */
     public function create(Prefecture $prefecture)
     {
-        return view('trips.create', compact('prefecture'));
+        $photoCategories = PhotoCategory::orderBy('id')->get();
+
+        return view('trips.create', compact('prefecture', 'photoCategories'));
     }
 
     /**
@@ -90,11 +93,11 @@ class TripController extends Controller
         $action($trip, $photos, $memorabilia);
 
         return redirect()
-            ->route('trip.show',[
-                'prefecture' => $prefecture, 
-                'trip' => $trip 
-                ]
-                )
+            ->route('trip.show', [
+                'prefecture' => $prefecture,
+                'trip' => $trip,
+            ]
+            )
             ->with('message', '旅行記録を作成しました📚');
     }
 
@@ -102,8 +105,11 @@ class TripController extends Controller
      * 旅行編集画面
      * ToDoはTripToDoControllerに実装
      */
-    public function edit(Trip $trip)
+    public function edit(Prefecture $prefecture, Trip $trip)
     {
+        $trip->load(['prefecture', 'photos', 'memorabilia']);
+        $photoCategories = PhotoCategory::orderBy('id')->get();
+
         return view('trips.edit', compact('trip'));
     }
 
@@ -131,6 +137,26 @@ class TripController extends Controller
         return redirect()
             ->route('trip.show', $trip)
             ->with('message', '旅行記録を更新しました📚');
+    }
+
+    /**
+     * キャプションの保存処理
+     *
+     */
+    public function photoCaptionUpdate(
+        Request $request,
+        Trip $trip,
+        Photo $photo
+    ) {
+        // URLで指定された写真が、この旅行の写真か確認して更新
+        $trip->photos()
+            ->whereKey($photo->id)
+            ->firstOrFail()
+            ->update([
+                'caption' => $request->input('caption'),
+            ]);
+
+        return back()->with('message', 'キャプションを保存しました。');
     }
 
     /**

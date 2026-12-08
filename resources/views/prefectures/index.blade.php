@@ -12,11 +12,6 @@
 </head>
 <body>
     <header class="site-header">
-        <a class="brand" href="{{ url('/') }}" aria-label="47Memories トップ">
-            <span class="brand-mark">47</span>
-            <span>47Memories</span>
-        </a>
-
         <nav class="site-nav" aria-label="メインナビゲーション">
             <a class="active" href="{{ route('prefecture.index') }}">都道府県一覧</a>
         </nav>

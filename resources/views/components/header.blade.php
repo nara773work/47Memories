@@ -6,10 +6,6 @@
 ])
 
 <header class="topbar">
-    <a class="brand" href="{{ url('/') }}" aria-label="47Memories トップ">
-        <span class="brand-mark">47</span>
-        <span>47Memories</span>
-    </a>
 
     <nav class="nav" aria-label="メインナビゲーション">
         <a

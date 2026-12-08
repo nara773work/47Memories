@@ -41,7 +41,7 @@ class DeleteTripMediaActionTest extends TestCase
             'sort' => 0,
         ]);
 
-        $action = new DeleteTripMediaAction();
+        $action = new DeleteTripMediaAction;
         $action($trip);
 
         $this->assertDatabaseMissing('trips', [
@@ -71,7 +71,7 @@ class DeleteTripMediaActionTest extends TestCase
             'title' => '画像なしの旅行',
         ]);
 
-        $action = new DeleteTripMediaAction();
+        $action = new DeleteTripMediaAction;
 
         $action($trip);
 

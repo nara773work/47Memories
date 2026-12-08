@@ -36,6 +36,9 @@ Route::get('/prefectures/wish', [PrefectureController::class, 'wish'])
  */
 Route::get('/trips/{prefecture}/create', [TripController::class, 'create'])
     ->name('trip.create');
+Route::get('/trips/{trip}/edit', [TripController::class, 'edit'])
+    ->name('trip.edit');
+
 Route::get('/trips/{prefecture}', [TripController::class, 'index'])
     ->name('trip.index');
 Route::get('/trips/{prefecture}/{trip}', [TripController::class, 'show'])
@@ -44,10 +47,12 @@ Route::post('/trips/{prefecture}', [TripController::class, 'store'])
     ->name('trip.store');
 Route::put('/trips/{trip}', [TripController::class, 'update'])
     ->name('trip.update');
+Route::patch('/trips/{trip}/photos/{photo}/caption', [TripController::class, 'photoCaptionUpdate'])
+    ->name('trip.photo.caption');
 Route::delete('/trips/{trip}', [TripController::class, 'photoDestroy'])
     ->name('trip.photodelete');
 Route::delete('/trips/{trip}', [TripController::class, 'memorabiliaDestroy'])
-    ->name('trips.memorabiliadelete');
+    ->name('trip.memorabiliadelete');
 Route::delete('/trips/{trip}', [TripController::class, 'destroy'])
     ->name('trip.delete');
 

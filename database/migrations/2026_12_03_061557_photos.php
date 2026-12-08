@@ -16,9 +16,15 @@ return new class extends Migration
             $table->foreignId('trip_id')
                 ->constrained()
                 ->cascadeOnDelete();
+            $table->foreignId('photo_category_id')
+                ->nullable()
+                ->constrained()
+                ->cascadeOnDelete();
             $table->string('path');
             $table->string('caption', 50)->nullable();
             $table->integer('sort');
+            $table->string('index')
+                ->nullable();
             $table->timestamps();
         });
     }

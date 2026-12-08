@@ -55,7 +55,7 @@
           <span class="empty-mark">47</span>
           <h2>これから旅のページを綴りましょう</h2>
           <p>旅先で見つけた景色や思い出を、ここに残せます。</p>
-          <a class="button button-dark" href="{{ $tripCreateUrl ?? '#' }}">最初の旅を記録する <span>↗</span></a>
+          <a class="button button-dark" href="{{ route('trip.create',['prefecture' => $prefecture->id]) }}">最初の旅を記録する <span>↗</span></a>
         </div>
       @endforelse
     </section>

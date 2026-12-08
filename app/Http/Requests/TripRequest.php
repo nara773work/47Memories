@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class TripRequest extends FormRequest
@@ -17,7 +18,7 @@ class TripRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
@@ -31,7 +32,7 @@ class TripRequest extends FormRequest
             // 写真：最大80枚、1枚3MBまで
             'photos' => ['nullable', 'array', 'max:80'],
             'photos.*.file' => ['required', 'image', 'max:3072'],
-            'photos.*.caption' => ['required', 'string', 'max:50'],
+            'photos.*.caption' => ['required', 'string', 'max:20'],
 
             // チケット・パンフレット
             'memorabilia' => ['nullable', 'array'],

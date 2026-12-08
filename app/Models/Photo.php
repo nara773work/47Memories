@@ -15,10 +15,16 @@ class Photo extends Model
         'path',
         'caption',
         'sort',
+        'photo_category_id',
     ];
 
     public function trip(): belongsTo
     {
         return $this->belongsTo(Trip::class);
+    }
+
+    public function photoCategory(): belongsTo
+    {
+        return $this->belongsTo(PhotoCategory::class);
     }
 }
