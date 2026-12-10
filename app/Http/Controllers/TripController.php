@@ -47,9 +47,8 @@ class TripController extends Controller
         ]);
 
         $photos = $trip->photos()
-            ->with('photoCategory')
-            ->paginate(4)
-            ->withQueryString();
+            ->orderBy('sort')
+            ->get();
 
         $tripTodos = $trip->tripTodos()->get();
 
@@ -110,7 +109,7 @@ class TripController extends Controller
         $trip->load(['prefecture', 'photos', 'memorabilia']);
         $photoCategories = PhotoCategory::orderBy('id')->get();
 
-        return view('trips.edit', compact('trip'));
+        return view('trips.edit', compact('trip','photoCategories'));
     }
 
     /**
@@ -135,7 +134,10 @@ class TripController extends Controller
         $action($trip, $photos, $memorabilia);
 
         return redirect()
-            ->route('trip.show', $trip)
+            ->route('trip.show', [
+        'prefecture' => $trip->prefecture_id,
+        'trip' => $trip->id,
+    ])
             ->with('message', '旅行記録を更新しました📚');
     }
 

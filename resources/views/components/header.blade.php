@@ -12,7 +12,11 @@
             class="{{ $active === 'prefectures' ? 'active' : '' }}"
             href="{{ route('prefecture.index') }}"
         >
-            都道府県一覧
+            << 都道府県一覧
+        </a>
+
+        <a href="{{ route('trip.index', ['prefecture' => $prefecture->id]) }}">
+            << {{ $prefecture->name }}の旅
         </a>
 
         <a

@@ -46,8 +46,6 @@
                 @isset($trip->end_date)<span>— {{ optional($trip->end_date)->format('Y.m.d') ?? $trip->end_date }}</span>@endisset
               </div>
               <h2>{{ $trip->title }}</h2>
-              {{ \Illuminate\Support\Str::limit(strip_tags($trip->diary ?? ''), 76) }}
-              <span class="card-link-label">READ JOURNAL <span aria-hidden="true">↗</span></span>
             </div>
           </a>
         </article>

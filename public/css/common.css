@@ -51,11 +51,9 @@ textarea {
 
 /* Shared header */
 .topbar {
-  min-height: 68px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 26px;
   padding: 0 clamp(20px, 6vw, 92px);
   border-bottom: 1px solid rgb(91 73 51 / 16%);
   background: rgb(255 253 247 / 96%);

@@ -333,3 +333,109 @@ a {
         gap: 4px;
     }
 }
+
+.prefecture-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 22px;
+    align-items: center;
+}
+
+.prefecture-card {
+    display: grid;
+    min-width: 0;
+    min-height: 150px;
+    place-items: center;
+    padding: 12px;
+    background: transparent;
+    transition: transform .25s ease;
+}
+
+.prefecture-card:hover {
+    transform: translateY(-5px) rotate(-2deg);
+}
+
+.prefecture-photo {
+    position: relative;
+    width: min(100%, 145px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #e7e2d6;
+    -webkit-mask-image: var(--prefecture-shape);
+    mask-image: var(--prefecture-shape);
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
+.prefecture-photo img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.prefecture-card:hover .prefecture-photo img {
+    transform: scale(1.08);
+}
+
+.prefecture-photo-empty {
+    color: #fffaf1;
+    font: 500 18px/1 var(--sans);
+    letter-spacing: .1em;
+}
+
+@media (max-width: 800px) {
+    .prefecture-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .prefecture-card {
+        min-height: 125px;
+    }
+}
+
+@media (max-width: 560px) {
+    .prefecture-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .prefecture-card {
+        min-height: 100px;
+        padding: 6px;
+    }
+
+    .prefecture-photo {
+        width: min(100%, 105px);
+    }
+}
+
+.prefecture-card {
+    display: grid;
+    min-width: 0;
+    min-height: 150px;
+    place-items: center;
+    padding: 12px;
+    background: transparent;
+    transform:
+        perspective(700px)
+        rotateX(var(--tilt-y, 0deg))
+        rotateY(var(--tilt-x, 0deg));
+    transition: transform .2s ease;
+}
+
+.prefecture-card:hover {
+    transform:
+        perspective(700px)
+        translateY(-4px)
+        rotateX(var(--tilt-y, 0deg))
+        rotateY(var(--tilt-x, 0deg));
+}
