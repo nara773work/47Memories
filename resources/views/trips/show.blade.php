@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $trip->title }}｜{{ $prefecture->name }}旅行 | 47Memories</title>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Klee+One:wght@400;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/trips.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/common.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/show.css') }}">
 </head>
 <body>
     <x-header :prefecture="$prefecture" active="trips" />
@@ -57,7 +57,9 @@
 </section>
 
         <div class="memory-layout">
-            <section class="memory-album">
+            <section class="memory-card memory-ticket">
+                <p class="memory-kicker">01 / ALBUM</p>
+                    <h2>旅のアルバム</h2>
                 <div class="memory-section-heading">
                     <div class="album-index" aria-label="アルバムのインデックス">
                         <span class="index-tab index-tab-all">ALL</span>
