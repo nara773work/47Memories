@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\PrefectureController;
+use App\Http\Controllers\ToDoController;
 use App\Http\Controllers\TripController;
 use Illuminate\Support\Facades\Route;
 
@@ -36,7 +37,7 @@ Route::put('/prefectures/wish/{update}/update', [PrefectureController::class, 'w
     ->name('prefecture.wishupdate');
 Route::delete('/prefectures/{delete}', [PrefectureController::class, 'wishindex'])
     ->name('prefecture.wishdelete');
-Route::get('/prefectures/wish/{wish}/done', [PrefectureController::class, 'wishdone'])
+Route::post('/prefectures/wish/{wish}/done', [PrefectureController::class, 'wishdone'])
     ->name('prefecture.wishdone');
 
 /**
@@ -67,3 +68,11 @@ Route::delete('/trips/{trip}', [TripController::class, 'destroy'])
 /**
  * 旅行ToDoCRUD
  */
+Route::post('/trips/{prefecture}/trips/{trip}/todos', [ToDoController::class, 'store'])
+    ->name('todo.store');
+Route::put('/trips/{prefecture}/trips/{trip}/todos/{todo}', [ToDoController::class, 'update'])
+    ->name('todo.update');
+Route::delete('/trips/{prefecture}/trips/{trip}/todos/{todo}', [ToDoController::class, 'destroy'])
+    ->name('todo.destroy');
+Route::patch('/todos/{todo}/done', [ToDoController::class, 'done'])
+    ->name('todo.done');

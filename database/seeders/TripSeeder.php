@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Prefecture;
+use Illuminate\Database\Seeder;
 
 class TripSeeder extends Seeder
 {

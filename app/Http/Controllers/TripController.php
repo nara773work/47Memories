@@ -10,8 +10,8 @@ use App\Models\Prefecture;
 use App\Models\Trip;
 use App\UseCases\Trip\DeleteTripMediaAction;
 use App\UseCases\Trip\SaveTripMediaAction;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * 旅行記録に関するCRUD
@@ -109,7 +109,7 @@ class TripController extends Controller
         $trip->load(['prefecture', 'photos', 'memorabilia']);
         $photoCategories = PhotoCategory::orderBy('id')->get();
 
-        return view('trips.edit', compact('trip','photoCategories'));
+        return view('trips.edit', compact('trip', 'photoCategories'));
     }
 
     /**
@@ -135,15 +135,14 @@ class TripController extends Controller
 
         return redirect()
             ->route('trip.show', [
-        'prefecture' => $trip->prefecture_id,
-        'trip' => $trip->id,
-    ])
+                'prefecture' => $trip->prefecture_id,
+                'trip' => $trip->id,
+            ])
             ->with('message', '旅行記録を更新しました📚');
     }
 
     /**
      * キャプションの保存処理
-     *
      */
     public function photoCaptionUpdate(
         Request $request,

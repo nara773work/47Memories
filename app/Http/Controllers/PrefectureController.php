@@ -26,23 +26,23 @@ class PrefectureController extends Controller
      */
     public function wishindex()
     {
-        $wish = PrefectureWish::orderBy('created_at','desc')->get();
+        $wish = PrefectureWish::orderBy('created_at', 'desc')->get();
 
         return view('prefectures.wish', compact('wish'));
     }
 
-        public function wishstore(Request $request,Prefecture $prefecture)
+    public function wishstore(Request $request, Prefecture $prefecture)
     {
         $prefecture->prefecturewish()->create([
             'body' => $request->input('body'),
         ]);
 
         return redirect()
-            ->route('prefecture.showindex',$prefecture)
+            ->route('prefecture.showindex', $prefecture)
             ->with('message', '旅行wishリストを作成しました📚');
     }
 
-        public function wishupdate(Prefecture $prefecture)
+    public function wishupdate(Prefecture $prefecture)
     {
         $wish = $prefecture->prefecturewish;
 
@@ -51,26 +51,25 @@ class PrefectureController extends Controller
         ]);
 
         return redirect()
-            ->route('prefecture.showindex',$prefecture)
+            ->route('prefecture.showindex', $prefecture)
             ->with('message', '旅行wishリストを更新しました📚');
     }
 
-        public function wishdelete(Prefecture $prefecture, Wish $wish)
+    public function wishdelete(Prefecture $prefecture, Wish $wish)
     {
         $wish->delete();
 
         return redirect()
-            ->route('prefecture.showindex',$prefecture)
+            ->route('prefecture.showindex', $prefecture)
             ->with('message', '旅行wishリストの項目を更新しました📚');
     }
 
-        public function wishdone(Prefecture $prefecture, Wish $wish)
+    public function wishdone(Prefecture $prefecture, Wish $wish)
     {
         $wish->update([
-            'isdone' => !$wish->isdone,
+            'isdone' => ! $wish->isdone,
         ]);
 
         return back();
     }
-
 }

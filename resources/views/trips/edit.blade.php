@@ -188,24 +188,6 @@
 
             <section class="form-section journal-form-card">
                 <div class="form-section-heading">
-                    <span>03</span>
-                    <div>
-                        <h2>旅の日記</h2>
-                        <p>あとから思い出したことも書き足せます。</p>
-                    </div>
-                </div>
-
-                <label class="field field-wide">
-                    <span>日記</span>
-                    <textarea name="diary" rows="8">{{ old('diary', $trip->diary) }}</textarea>
-                    @error('diary')
-                        <small class="field-error">{{ $message }}</small>
-                    @enderror
-                </label>
-            </section>
-
-            <section class="form-section journal-form-card">
-                <div class="form-section-heading">
                     <span>04</span>
                     <div>
                         <h2>チケット・旅のかけら</h2>
@@ -234,6 +216,24 @@
                 </label>
             </section>
 
+            <section class="form-section journal-form-card">
+                <div class="form-section-heading">
+                    <span>03</span>
+                    <div>
+                        <h2>旅の日記</h2>
+                        <p>あとから思い出したことも書き足せます。</p>
+                    </div>
+                </div>
+
+                <label class="field field-wide">
+                    <span>日記</span>
+                    <textarea name="diary" rows="8">{{ old('diary', $trip->diary) }}</textarea>
+                    @error('diary')
+                        <small class="field-error">{{ $message }}</small>
+                    @enderror
+                </label>
+            </section>
+
             <div class="form-actions">
                 <a
                     class="button button-light"
@@ -249,43 +249,5 @@
             </div>
         </form>
     </main>
-
-    <script>
-        document.getElementById('new-photos-input').addEventListener('change', (event) => {
-            if (event.target.files.length > 40) {
-                alert('追加できる写真は一度に40枚までです。');
-                event.target.value = '';
-            }
-        });
-
-        document.getElementById('memorabilia-input').addEventListener('change', (event) => {
-            const error = document.getElementById('memorabilia-error');
-
-            if (event.target.files.length > 10) {
-                event.target.value = '';
-                error.textContent = 'チケット類は10枚まで選択できます。';
-                error.hidden = false;
-            } else {
-                error.hidden = true;
-            }
-        });
-
-        const featuredBoxes = document.querySelectorAll(
-            'input[name$="[is_featured]"]'
-        );
-
-        featuredBoxes.forEach((box) => {
-            box.addEventListener('change', () => {
-                const checked = document.querySelectorAll(
-                    'input[name$="[is_featured]"]:checked'
-                );
-
-                if (checked.length > 3) {
-                    box.checked = false;
-                    alert('代表写真は3枚まで選択できます。');
-                }
-            });
-        });
-    </script>
 </body>
 </html>

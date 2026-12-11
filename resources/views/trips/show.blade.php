@@ -185,32 +185,114 @@
 
     <div class="memory-side-bottom">
         
+
 <section class="memory-card memory-todo">
     <p class="memory-kicker">03 / LITTLE NOTES</p>
     <h2>ToDoリスト</h2>
 
+    {{-- ToDo追加フォーム --}}
+    <form
+        action="{{ route('todo.store', ['prefecture' => $prefecture->id, 'trip' => $trip->id]) }}"
+        method="POST"
+        class="todo-form"
+    >
+        @csrf
+
+        <input
+            type="text"
+            name="body"
+            placeholder="✈行きたい場所ややりたいこと"
+            value="{{ old('body') }}"
+            required
+            maxlength="255"
+        >
+
+        <button type="submit">＋ 追加</button>
+    </form>
+
+    {{-- 未完了のToDo --}}
+    <p class="memory-kicker">TO DO</p>
+
     <ul class="memory-checklist">
-        @forelse ($tripTodos->where('isdone', false) as $todo)
+        @foreach ($tripTodos->where('isdone', false) as $todo)
             <li>
-                <span>□</span>
-                {{ $todo->body }}
+                <form
+                    action="{{ route('todo.done', [
+                        'prefecture' => $prefecture->id,
+                        'trip' => $trip->id,
+                        'todo' => $todo->id,
+                    ]) }}"
+                    method="POST"
+                >
+                    @csrf
+                    @method('PATCH')
+
+                    <button type="submit" aria-label="完了にする">
+                        □
+                    </button>
+                </form>
+
+                <span>{{ $todo->body }}</span>
+
+                <form
+                    action="{{ route('todo.destroy', [
+                        'prefecture' => $prefecture->id,
+                        'trip' => $trip->id,
+                        'todo' => $todo->id,
+                    ]) }}"
+                    method="POST"
+                >
+                    @csrf
+                    @method('DELETE')
+
+                    <button type="submit" aria-label="削除する">×</button>
+                </form>
             </li>
-        @empty
-            <li>新しい行きたい場所を追加しましょう ✈</li>
-        @endforelse
+        @endforeach
     </ul>
 
-    <p class="memory-kicker">DONE</p>
+    {{-- 完了したToDo --}}
+    <p class="memory-kicker">DONE ✓</p>
 
     <ul class="memory-checklist">
         @foreach ($tripTodos->where('isdone', true) as $todo)
             <li>
-                <span>✓</span>
-                {{ $todo->body }}
+                <form
+                    action="{{ route('todo.done', [
+                        'prefecture' => $prefecture->id,
+                        'trip' => $trip->id,
+                        'todo' => $todo->id,
+                    ]) }}"
+                    method="POST"
+                >
+                    @csrf
+                    @method('PATCH')
+
+                    <button type="submit" aria-label="未完了に戻す">
+                        ✓
+                    </button>
+                </form>
+
+                <span>{{ $todo->body }}</span>
+
+                <form
+                    action="{{ route('todo.destroy', [
+                        'prefecture' => $prefecture->id,
+                        'trip' => $trip->id,
+                        'todo' => $todo->id,
+                    ]) }}"
+                    method="POST"
+                >
+                    @csrf
+                    @method('DELETE')
+
+                    <button type="submit" aria-label="削除する">×</button>
+                </form>
             </li>
         @endforeach
     </ul>
 </section>
+
 
 
         <section class="memory-card memory-map">
