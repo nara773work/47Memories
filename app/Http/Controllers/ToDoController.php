@@ -14,6 +14,12 @@ class ToDoController extends Controller
      */
     public function store(Request $request, Prefecture $prefecture, Trip $trip)
     {
+        $count = $trip->tripTodos()->count();
+
+if ($count >= 10) {
+    return back()->with('error', 'Todoは最大10件まで登録できます。');
+}
+
         TripTodo::create([
             'trip_id' => $trip->id,
             'body' => $request->input('body'),

@@ -42,4 +42,10 @@
             ＋ 新しい旅
         </a>
     @endif
+
+            @if (session('error'))
+    <p class="error-message">
+        {{ session('error') }}
+    </p>
+@endif
 </header>

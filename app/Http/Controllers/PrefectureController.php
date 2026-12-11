@@ -50,10 +50,6 @@ class PrefectureController extends Controller
      */
     public function wishupdate(Request $request, Prefecture $prefecture, PrefectureWish $wish)
     {
-        $request->validate([
-            'body' => ['required', 'string', 'max:255'],
-        ]);
-
         $wish = $prefecture->prefecturewishes()
             ->findOrFail($wish->id);
 
@@ -87,7 +83,7 @@ class PrefectureController extends Controller
     public function wishdone(Prefecture $prefecture, PrefectureWish $wish)
     {
         $wish = $prefecture->prefecturewishes()
-        ->findOrFail($wish->id);
+            ->findOrFail($wish->id);
 
         $wish->update([
             'isdone' => ! $wish->isdone,
