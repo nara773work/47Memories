@@ -29,16 +29,18 @@ Route::get('/prefectures', [PrefectureController::class, 'index'])
 /**
  * 都道府県ごとのWishリストCRUD
  */
-Route::get('/prefectures/wish', [PrefectureController::class, 'wishindex'])
-    ->name('prefecture.wish');
-Route::post('/prefectures/wish', [PrefectureController::class, 'wishstore'])
-    ->name('prefecture.wishstore');
-Route::put('/prefectures/wish/{update}/update', [PrefectureController::class, 'wishupdate'])
-    ->name('prefecture.wishupdate');
-Route::delete('/prefectures/{delete}', [PrefectureController::class, 'wishindex'])
-    ->name('prefecture.wishdelete');
-Route::post('/prefectures/wish/{wish}/done', [PrefectureController::class, 'wishdone'])
-    ->name('prefecture.wishdone');
+Route::prefix('prefectures/{prefecture}/wish')->group(function () {
+    Route::get('/', [PrefectureController::class, 'wishindex'])
+        ->name('prefecture.wish');
+    Route::post('/', [PrefectureController::class, 'wishstore'])
+        ->name('prefecture.wishstore');
+    Route::put('/{wish}/update', [PrefectureController::class, 'wishupdate'])
+        ->name('prefecture.wishupdate');
+    Route::delete('/{wish}', [PrefectureController::class, 'wishdelete'])
+        ->name('prefecture.wishdelete');
+    Route::patch('/{wish}/done', [PrefectureController::class, 'wishdone'])
+        ->name('prefecture.wishdone');
+});
 
 /**
  * 旅行CRUD

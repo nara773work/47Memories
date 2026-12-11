@@ -13,6 +13,11 @@ class PrefectureWish extends Model
     protected $fillable = [
         'prefecture_id',
         'body',
+        'isdone',
+    ];
+
+    protected $casts = [
+        'isdone' => 'boolean',
     ];
 
     public function prefecture(): belongsTo

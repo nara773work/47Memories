@@ -1,0 +1,89 @@
+
+/* ========================================
+   Wish ToDo
+======================================== */
+
+.wish-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.todo-completed {
+    margin-top: 36px;
+}
+
+.todo-completed .memory-kicker {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.memory-checklist li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.memory-checklist li > span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.todo-check,
+.todo-delete {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+}
+
+.todo-check {
+    font-size: 18px;
+}
+
+.todo-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.todo-edit summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.todo-edit summary::-webkit-details-marker {
+    display: none;
+}
+
+.todo-edit-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.todo-edit-form input {
+    min-width: 0;
+    width: 180px;
+}
+
+.todo-edit-form button {
+    cursor: pointer;
+}
+
+.todo-delete {
+    font-size: 22px;
+}
+
+.memory-checklist li.is-done > span {
+    text-decoration: line-through;
+    opacity: 0.55;
+}
+
+.error-message {
+    color: #c65b50;
+    font-size: 13px;
+    margin-top: 8px;
+}

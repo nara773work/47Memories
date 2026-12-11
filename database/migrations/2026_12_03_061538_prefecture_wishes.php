@@ -14,7 +14,10 @@ return new class extends Migration
         Schema::create('prefecture_wishes', function (Blueprint $table) {
             $table->id();
             $table->string('body', 100);
-            $table->boolean('isdone')->defalt('false');
+            $table->foreignId('prefecture_id')
+                ->constrained()
+                ->cascadeOnDelete();
+            $table->boolean('isdone')->default(false);
             $table->timestamps();
         });
     }

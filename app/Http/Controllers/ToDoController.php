@@ -14,14 +14,9 @@ class ToDoController extends Controller
      */
     public function store(Request $request, Prefecture $prefecture, Trip $trip)
     {
-        $request->validate([
-            'body' => ['required', 'string', 'max:255'],
-        ]);
-
         TripTodo::create([
             'trip_id' => $trip->id,
             'body' => $request->input('body'),
-            'isdone' => false,
         ]);
 
         return redirect()

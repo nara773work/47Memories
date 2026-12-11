@@ -4,15 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Prefecture;
 use App\Models\PrefectureWish;
-use App\Models\Wish;
 use Illuminate\Http\Request;
 
 class PrefectureController extends Controller
 {
     /**
      * 都道府県一覧画面を表示する
-     *
-     * 都道府県の初期データはPrefectureSeederに登録済み
      */
     public function index()
     {
@@ -22,50 +19,76 @@ class PrefectureController extends Controller
     }
 
     /**
-     * 都道府県ごとのwishリストの一覧表示
+     * 都道府県ごとのWishリストを表示する
      */
-    public function wishindex()
+    public function wishindex(Prefecture $prefecture)
     {
-        $wish = PrefectureWish::orderBy('created_at', 'desc')->get();
+        $wishes = $prefecture->prefecturewishes()
+            ->orderBy('created_at', 'desc')
+            ->get();
 
-        return view('prefectures.wish', compact('wish'));
+        return view('prefectures.wish', compact('prefecture', 'wishes'));
     }
 
+    /**
+     * Wishを作成する
+     */
     public function wishstore(Request $request, Prefecture $prefecture)
     {
-        $prefecture->prefecturewish()->create([
+        $prefecture->prefecturewishes()->create([
+            'prefecture_id' => $prefecture->id,
             'body' => $request->input('body'),
         ]);
 
         return redirect()
-            ->route('prefecture.showindex', $prefecture)
-            ->with('message', '旅行wishリストを作成しました📚');
+            ->route('prefecture.wish', $prefecture)
+            ->with('message', '旅行Wishリストを作成しました📚');
     }
 
-    public function wishupdate(Prefecture $prefecture)
+    /**
+     * Wishを更新する
+     */
+    public function wishupdate(Request $request, Prefecture $prefecture, PrefectureWish $wish)
     {
-        $wish = $prefecture->prefecturewish;
+        $request->validate([
+            'body' => ['required', 'string', 'max:255'],
+        ]);
+
+        $wish = $prefecture->prefecturewishes()
+            ->findOrFail($wish->id);
 
         $wish->update([
             'body' => $request->input('body'),
         ]);
 
         return redirect()
-            ->route('prefecture.showindex', $prefecture)
-            ->with('message', '旅行wishリストを更新しました📚');
+            ->route('prefecture.wish', $prefecture)
+            ->with('message', '旅行Wishリストを更新しました📚');
     }
 
-    public function wishdelete(Prefecture $prefecture, Wish $wish)
+    /**
+     * Wishを削除する
+     */
+    public function wishdelete(Prefecture $prefecture, PrefectureWish $wish)
     {
+        $wish = $prefecture->prefecturewishes()
+            ->findOrFail($wish->id);
+
         $wish->delete();
 
         return redirect()
-            ->route('prefecture.showindex', $prefecture)
-            ->with('message', '旅行wishリストの項目を更新しました📚');
+            ->route('prefecture.wish', $prefecture)
+            ->with('message', '旅行Wishリストを削除しました📚');
     }
 
-    public function wishdone(Prefecture $prefecture, Wish $wish)
+    /**
+     * Wishの完了・未完了を切り替える
+     */
+    public function wishdone(Prefecture $prefecture, PrefectureWish $wish)
     {
+        $wish = $prefecture->prefecturewishes()
+        ->findOrFail($wish->id);
+
         $wish->update([
             'isdone' => ! $wish->isdone,
         ]);
