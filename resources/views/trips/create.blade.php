@@ -139,27 +139,6 @@
 
     <section class="form-section journal-form-card">
         <div class="form-section-heading">
-            <span>04</span>
-            <div>
-                <h2>旅のDone</h2>
-                <p>やったこと、行った場所をリスト化します</p>
-            </div>
-        </div>
-
-        <div class="todo-input-list" id="todo-input-list">
-            <label class="field todo-input-row">
-                <span>ToDo 01</span>
-                <input type="text" name="todos[]" placeholder="例：朝市で海鮮丼を食べる">
-            </label>
-        </div>
-
-        <button class="add-todo-button" id="add-todo-button" type="button">
-            ＋ ToDoを追加
-        </button>
-    </section>
-
-    <section class="form-section journal-form-card">
-        <div class="form-section-heading">
             <span>05</span>
             <div>
                 <h2>旅の日記</h2>

@@ -19,7 +19,7 @@ class Prefecture extends Model
         return $this->hasMany(Trip::class);
     }
 
-    public function prefectureWish(): hasMany
+    public function prefectureWishes(): hasMany
     {
         return $this->hasMany(PrefectureWish::class);
     }

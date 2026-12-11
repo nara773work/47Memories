@@ -13,11 +13,11 @@ class TripTodo extends Model
     protected $fillable = [
         'trip_id',
         'body',
-        'done',
+        'isdone',
     ];
 
     protected $casts = [
-        'done' => 'boolean',
+        'isdone' => 'boolean',
     ];
 
     public function trip(): belongsTo

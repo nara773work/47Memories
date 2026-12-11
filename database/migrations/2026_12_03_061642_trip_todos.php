@@ -17,7 +17,7 @@ return new class extends Migration
                 ->constrained()
                 ->casecadeOnDelete();
             $table->string('body', 50);
-            $table->boolean('done')->default(false);
+            $table->boolean('isdone')->default(false);
             $table->timestamps();
         });
     }
