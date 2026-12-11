@@ -3,49 +3,63 @@
 namespace App\UseCases\Trip;
 
 use App\Models\Trip;
+use Illuminate\Http\UploadedFile;
 
 class SaveTripMediaAction
 {
-    /**
-     * 新規保存、更新時の写真・チケット保存処理
-     */
-
-    // _invoke()はこのクラスのインスタンスを関数のように呼び出せるメソッド
     public function __invoke(
         Trip $trip,
         array $photos = [],
         array $memorabilia = [],
     ): void {
-        // その旅行に既に保存されている写真のうち、最大のsort値を調べる。
-        // まだ写真がなければnullなので-1+1より0になる。
         $photoSort = ($trip->photos()->max('sort') ?? -1) + 1;
 
         foreach ($photos as $photo) {
-            $path = $photo['file']->store( // 自動でランダムなファイル名を割り当てるメソッド
+            // photos[] で送信されたファイル
+            if (! $photo instanceof UploadedFile) {
+                continue;
+            }
+
+            $path = $photo->store(
                 "trips/{$trip->id}/photos",
-                'public' // storage/app/public以下に保存される
+                'public'
             );
 
             $trip->photos()->create([
                 'path' => $path,
-                'caption' => $photo['caption'],
+                'caption' => now()->format('Y:m:d'),
                 'sort' => $photoSort++,
             ]);
+
         }
 
         $memorabiliaSort = ($trip->memorabilia()->max('sort') ?? -1) + 1;
 
         foreach ($memorabilia as $item) {
-            $path = $item['file']->store(
+            // memorabilia[][file] 形式にも対応
+            $file = $item instanceof UploadedFile
+                ? $item
+                : (is_array($item) ? ($item['file'] ?? null) : null);
+
+            if (! $file instanceof UploadedFile) {
+                continue;
+            }
+
+            $caption = is_array($item)
+                ? ($item['caption'] ?? $file->getClientOriginalName())
+                : $file->getClientOriginalName();
+
+            $path = $file->store(
                 "trips/{$trip->id}/memorabilia",
                 'public'
             );
 
             $trip->memorabilia()->create([
                 'path' => $path,
-                'caption' => $item['caption'],
+                'caption' => now()->format('Y:m:d'),
                 'sort' => $memorabiliaSort++,
             ]);
+
         }
     }
 }

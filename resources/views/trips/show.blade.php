@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{{ $trip->title }}｜{{ $prefecture->name }}旅行 | 47Memories</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Klee+One:wght@400;600&family=Shippori+Mincho:wght@400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="{{ asset('css/common.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/show.css') }}">
+
+    <script src="{{ asset('js/show.js') }}" defer></script>
+</head>
+<body>
+    <x-header :prefecture="$prefecture" active="trips" />
+
+    <main class="travel-main">
+        <section class="travel-hero">
+            <div class="travel-hero-copy">
+
+                <div class="travel-meta">
+                    <span class="travel-prefecture">{{ $prefecture->name }}</span>
+
+                    <span>
+                        @if ($trip->start_date)
+                            {{ \Illuminate\Support\Carbon::parse($trip->start_date)->format('Y.m.d') }}
+                        @endif
+
+                        @if ($trip->end_date)
+                            — {{ \Illuminate\Support\Carbon::parse($trip->end_date)->format('Y.m.d') }}
+                        @endif
+                    </span>
+                </div>
+
+                <h1>{{ $trip->title }}</h1>
+            </div>
+
+            <a
+                class="travel-edit-button"
+                href="{{ route('trip.edit', ['trip' => $trip->id]) }}"
+            >
+                <span aria-hidden="true">✎</span>
+                記録を編集
+            </a>
+        </section>
+
+        <div class="memory-layout">
+            {{-- 写真アルバム --}}
+            <section class="memory-card memory-album">
+                <p class="memory-kicker">01 / ALBUM</p>
+
+                <div class="memory-section-heading">
+                    <h2>旅のアルバム</h2>
+
+                    <span class="memory-count">
+                        {{ $photos->count() }} PHOTOS
+                    </span>
+                </div>
+
+                <div class="album-index" aria-label="写真カテゴリー">
+                    <span class="index-tab index-tab-all">ALL</span>
+
+                    @foreach ($photoCategories as $category)
+                        <span class="index-tab">
+                            {{ $category->name }}
+                        </span>
+                    @endforeach
+                </div>
+
+                <div class="album-book">
+<div class="album-paper">
+    <div class="photo-slideshow" data-photo-slideshow>
+        <div class="album-spread">
+            @forelse ($photos->chunk(2) as $photoPair)
+                <div class="album-spread-page {{ $loop->first ? 'is-active' : '' }}"
+                    data-spread="{{ $loop->index }}">
+
+                    @foreach ($photoPair as $photo)
+                        <figure class="slideshow-slide">
+                            <div class="slideshow-photo">
+                                <img
+                                    src="{{ asset('storage/' . $photo->path) }}"
+                                    alt="{{ $photo->caption ?: '旅行の写真' }}"
+                                    loading="{{ $loop->parent->first ? 'eager' : 'lazy' }}"
+                                >
+                            </div>
+
+                            <figcaption class="slideshow-caption">
+                                {{ $photo->caption ?: '旅の写真' }}
+                            </figcaption>
+                        </figure>
+                    @endforeach
+
+                </div>
+            @empty
+                <p class="album-empty">
+                    写真を添えると、旅のページができあがります。
+                </p>
+            @endforelse
+        </div>
+
+        @if ($photos->count() > 0)
+            <div class="slideshow-controls">
+                <button
+                    class="album-turn"
+                    type="button"
+                    data-slide-prev
+                    aria-label="前のページ"
+                >‹</button>
+
+                <span class="album-page-label" aria-live="polite">
+                    <span data-slide-current>1</span>
+                    /
+                    <span>{{ ceil($photos->count() / 2) }}</span>
+                </span>
+
+                <button
+                    class="album-turn"
+                    type="button"
+                    data-slide-next
+                    aria-label="次のページ"
+                >›</button>
+            </div>
+        @endif
+    </div>
+</div>
+                </div>
+            </section>
+
+            <aside class="memory-side">
+    <section class="memory-card memory-ticket">
+        <p class="memory-kicker">02 / KEEPSAKES</p>
+        <h2>旅のかけら</h2>
+
+        @php
+            $keepsakeSlides = $trip->memorabilia->chunk(2);
+        @endphp
+
+        <div class="keepsake-slideshow" data-photo-slideshow>
+            @forelse ($keepsakeSlides as $slide)
+                <div class="slideshow-slide {{ $loop->first ? 'is-active' : '' }}">
+                    <div class="ticket-grid">
+                        @foreach ($slide as $item)
+                            <figure class="ticket-item">
+                                <div class="ticket-image">
+                                    <img
+                                        src="{{ asset('storage/' . $item->path) }}"
+                                        alt="{{ $item->caption ?: '旅のチケット' }}"
+                                        loading="{{ $loop->parent->first ? 'eager' : 'lazy' }}"
+                                    >
+                                </div>
+                                <figcaption>
+                                    {{ $item->caption ?: '旅のかけら' }}
+                                </figcaption>
+                            </figure>
+                        @endforeach
+                    </div>
+                </div>
+            @empty
+                <p class="memory-note">旅のかけらは、ここに並びます。</p>
+            @endforelse
+
+            @if ($keepsakeSlides->count() > 0)
+                <div class="slideshow-controls">
+                    <button class="album-turn" type="button" data-slide-prev aria-label="前のページ">‹</button>
+
+                    <span class="album-page-label" aria-live="polite">
+                        <span data-slide-current>1</span>
+                        /
+                        <span data-slide-total>{{ $keepsakeSlides->count() }}</span>
+                    </span>
+
+                    <button class="album-turn" type="button" data-slide-next aria-label="次のページ">›</button>
+                </div>
+            @endif
+        </div>
+    </section>
+
+    <div class="memory-side-bottom">
+        <section class="memory-card memory-todo">
+            <p class="memory-kicker">03 / LITTLE NOTES</p>
+            <h2>Doneリスト</h2>
+
+            <ul class="memory-checklist">
+                @forelse ($tripTodos as $todo)
+                    <li>{{ $todo->body }}</li>
+                @empty
+                    <li>旅の思い出をリスト化しましょう</li>
+                @endforelse
+            </ul>
+        </section>
+
+        <section class="memory-card memory-map">
+            <p class="memory-kicker">05 / PLACES</p>
+            <h2>歩いた軌跡 🐾</h2>
+
+            <div class="map-art" aria-label="地図のイメージ">
+                <span class="map-pin">●</span>
+                <span class="map-label">{{ $prefecture->name }}</span>
+            </div>
+
+            <p class="map-caption">
+                📍 {{ $prefecture->name }}で過ごした時間
+            </p>
+        </section>
+    </div>
+</aside>
+@php
+    $distanceKm = min(100, max(0, (float) ($trip->distance_km ?? 0)));
+@endphp
+
+<section class="memory-distance" aria-label="歩いた距離">
+    <div class="distance-heading">
+        <span class="memory-kicker">WALKED DISTANCE</span>
+        <strong>{{ number_format($distanceKm, 1) }} km</strong>
+    </div>
+
+    <div
+        class="distance-track"
+        role="progressbar"
+        aria-label="歩いた距離"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="{{ $distanceKm }}"
+    >
+        <span
+            class="distance-fill"
+            style="width: {{ $distanceKm }}%"
+        ></span>
+
+        @for ($step = 5; $step <= $distanceKm; $step += 5)
+            <span
+                class="distance-footprint"
+                style="left: {{ min($step, 96) }}%"
+                aria-hidden="true"
+            >🐾</span>
+        @endfor
+    </div>
+
+    <div class="distance-scale" aria-hidden="true">
+        <span>0 km</span>
+        <span>100 km</span>
+    </div>
+</section>
+            {{-- 日記 --}}
+            <section class="memory-card memory-diary">
+                <p class="memory-kicker">04 / MY JOURNAL</p>
+                <h2>旅の日記 ✎</h2>
+
+                <div class="diary-paper">
+                    @if ($trip->diary)
+                        <p>{{ $trip->diary }}</p>
+                    @else
+                        <p class="memory-note">この旅の日記はまだありません。</p>
+                    @endif
+                </div>
+
+                <p class="diary-sign">記憶をページに綴じて。</p>
+            </section>
+
+        </div>
+    </main>
+</body>
+</html>

@@ -2,13 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Models\Prefecture;
+use App\Models\Trip;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use App\Models\Memorabilia;
-use App\Models\Photo;
-use App\Models\Prefecture;
-use App\Models\Trip;
 use Tests\TestCase;
 
 class TripControllerTest extends TestCase
