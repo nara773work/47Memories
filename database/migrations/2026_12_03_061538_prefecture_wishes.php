@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('prefecture_wishes', function (Blueprint $table) {
             $table->id();
             $table->string('body', 100);
+            $table->boolean('isdone')->defalt('false');
             $table->timestamps();
         });
     }

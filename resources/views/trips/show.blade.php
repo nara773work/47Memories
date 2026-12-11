@@ -184,18 +184,34 @@
     </section>
 
     <div class="memory-side-bottom">
-        <section class="memory-card memory-todo">
-            <p class="memory-kicker">03 / LITTLE NOTES</p>
-            <h2>Doneリスト</h2>
+        
+<section class="memory-card memory-todo">
+    <p class="memory-kicker">03 / LITTLE NOTES</p>
+    <h2>ToDoリスト</h2>
 
-            <ul class="memory-checklist">
-                @forelse ($tripTodos as $todo)
-                    <li>{{ $todo->body }}</li>
-                @empty
-                    <li>旅の思い出をリスト化しましょう</li>
-                @endforelse
-            </ul>
-        </section>
+    <ul class="memory-checklist">
+        @forelse ($tripTodos->where('isdone', false) as $todo)
+            <li>
+                <span>□</span>
+                {{ $todo->body }}
+            </li>
+        @empty
+            <li>新しい行きたい場所を追加しましょう ✈</li>
+        @endforelse
+    </ul>
+
+    <p class="memory-kicker">DONE</p>
+
+    <ul class="memory-checklist">
+        @foreach ($tripTodos->where('isdone', true) as $todo)
+            <li>
+                <span>✓</span>
+                {{ $todo->body }}
+            </li>
+        @endforeach
+    </ul>
+</section>
+
 
         <section class="memory-card memory-map">
             <p class="memory-kicker">05 / PLACES</p>
