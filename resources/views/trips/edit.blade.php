@@ -152,9 +152,9 @@
                                     <label class="featured-photo-label">
                                         <input
                                             type="checkbox"
-                                            name="photo_updates[{{ $photo->id }}][is_featured]"
-                                            value="1"
-                                            @checked(old('photo_updates.'.$photo->id.'.is_featured', $photo->is_featured))
+                                            name="photo_updates[{{ $photo->id }}][index]"
+                                            value="true"
+                                            @checked(old('photo_updates.'.$photo->id.'.index', $photo->index))
                                         >
                                         代表写真にする
                                     </label>

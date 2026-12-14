@@ -19,6 +19,11 @@ class Trip extends Model
         'diary',
     ];
 
+    protected $casts = [
+        'start_date' => 'date',
+        'end_date' => 'date',
+    ];
+
     public function prefecture(): belongsTo
     {
         return $this->belongsTo(Prefecture::class);

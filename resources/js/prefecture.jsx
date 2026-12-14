@@ -55,11 +55,14 @@ export default function Prefecture() {
     const prefectures = window.prefectureData ?? [];
     const testPrefectures = prefectures.map((prefecture) => ({
         ...prefecture,
-        representative_photo:
+        representative_photos:
             prefecture.name === '愛知県'
-                ? 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=400'
-                : null,
-        }));
+                ? [
+                    'https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=400',
+                    'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400',
+                ]
+                : [],
+    }));
     const [hoveredPrefecture, setHoveredPrefecture] = useState(null);
 useEffect(() => {
     const paths = document.querySelectorAll(
@@ -105,34 +108,49 @@ useEffect(() => {
 
     return (
     <div className="prefecture-map-container">
-        <JapanMap
-            onClick={(code) => {
-                const name = prefectureCodes[code];
 
-                const prefecture = prefectures.find(
-                    (item) => item.name === name
-                );
-
-                if (prefecture) {
-                    window.location.href = `/trips/${prefecture.id}`;
-                }
-            }}
-            size="1000px"
-            mapColor="#fffaf1"
-            strokeColor="#d3d1cc"
-            strokeWidth="1"
-            hoverColor="#f2e4b5"
-        />
-
-        {hoveredPrefecture?.representative_photo && (
-            <div className="prefecture-popup">
+        {/* 左側の写真 */}
+        <div className="prefecture-photo-left">
+            {hoveredPrefecture?.representative_photos?.[0] && (
                 <img
-                    src={hoveredPrefecture.representative_photo}
-                    alt={`${hoveredPrefecture.name}の代表写真`}
+                    src={hoveredPrefecture.representative_photos[0]}
+                    alt={`${hoveredPrefecture.name}の旅行写真1`}
                 />
-                <p>{hoveredPrefecture.name}</p>
-            </div>
-        )}
+            )}
+        </div>
+
+        {/* 中央の日本地図 */}
+        <div className="prefecture-map">
+            <JapanMap
+                onClick={(code) => {
+                    const name = prefectureCodes[code];
+
+                    const prefecture = prefectures.find(
+                        (item) => item.name === name
+                    );
+
+                    if (prefecture) {
+                        window.location.href = `/trips/${prefecture.id}`;
+                    }
+                }}
+                size="1000px"
+                mapColor="#fffaf1"
+                strokeColor="#d3d1cc"
+                strokeWidth="1"
+                hoverColor="#f2e4b5"
+            />
+        </div>
+
+        {/* 右側の写真 */}
+        <div className="prefecture-photo-right">
+            {hoveredPrefecture?.representative_photos?.[1] && (
+                <img
+                    src={hoveredPrefecture.representative_photos[1]}
+                    alt={`${hoveredPrefecture.name}の旅行写真2`}
+                />
+            )}
+        </div>
+
     </div>
 );
 }

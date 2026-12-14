@@ -474,3 +474,68 @@ a {
     flex-direction: column;
     align-items: center;
 }
+
+/* ========================================
+   Prefecture Popup
+======================================== */
+
+.prefecture-map-container {
+    position: relative;
+}
+
+.prefecture-popup {
+    position: absolute;
+    top: 50%;
+    right: -60px;
+    transform: translateY(-50%);
+    width: 420px;
+    padding: 10px;
+    background: #fffaf1;
+    border: 1px solid #d3d1cc;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    z-index: 10;
+}
+
+/* ========================================
+   Prefecture Map Layout
+======================================== */
+
+.prefecture-map-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+}
+
+.prefecture-map {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.prefecture-map svg {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 左右の写真 */
+
+.prefecture-photo-left,
+.prefecture-photo-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+}
+
+.prefecture-photo-left img,
+.prefecture-photo-right img {
+    display: block;
+    width: 960px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
