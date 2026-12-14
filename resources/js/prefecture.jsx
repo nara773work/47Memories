@@ -68,7 +68,7 @@ export default function Prefecture() {
                         window.location.href = `/trips/${prefecture.id}`;
                     }
                 }}
-                size="850px"
+                size="1000px"
                 mapColor="#fffaf1"
                 strokeColor="#d3d1cc"
                 strokeWidth="1"

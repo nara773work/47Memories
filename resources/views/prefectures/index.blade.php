@@ -18,24 +18,10 @@
     </header>
 
     <main class="page">
-        <section class="hero">
-            <p class="eyebrow">A JOURNEY THROUGH JAPAN</p>
-            <h1>47都道府県の、思い出を。</h1>
-            <p class="hero-description">
-                行きたい場所を見つけて、旅の思い出をページに綴る。
-            </p>
-
-            <div class="hero-bottom">
-                <span>47 PREFECTURES</span>
-                <span class="hero-line" aria-hidden="true"></span>
-                <span>YOUR NEXT STORY STARTS HERE</span>
-            </div>
-        </section>
 
         <section class="list-heading" aria-labelledby="prefecture-list-title">
             <div>
                 <p class="eyebrow">CHOOSE YOUR DESTINATION</p>
-                <h2 id="prefecture-list-title">都道府県から探す</h2>
             </div>
             <span class="list-count">{{ $prefectures->count() }} <small>PLACES</small></span>
         </section>
