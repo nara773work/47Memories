@@ -31,13 +31,18 @@
             <div id="prefecture-map"></div>
         </section>
 
-        <script>
-            window.prefectureData = @json(
-                $prefectures->map(fn ($prefecture) => [
+        @php
+            $prefectureData = $prefectures->map(function ($prefecture) {
+                return [
                     'id' => $prefecture->id,
                     'name' => $prefecture->name,
-                ])->values()
-            );
+                    'trip_count' => $prefecture->trips_count,
+                ];
+            })->values();
+        @endphp
+
+        <script>
+            window.prefectureData = {{ Illuminate\Support\Js::from($prefectureData) }};
         </script>
 
 
