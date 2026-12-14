@@ -1,0 +1,79 @@
+
+import JapanMap from 'react-svgmap-japan';
+
+const prefectureCodes = {
+    HOK: '北海道',
+    AOM: '青森県',
+    IWT: '岩手県',
+    MGI: '宮城県',
+    AKI: '秋田県',
+    YGT: '山形県',
+    FSH: '福島県',
+    IBR: '茨城県',
+    TCG: '栃木県',
+    GNM: '群馬県',
+    STM: '埼玉県',
+    CHB: '千葉県',
+    TKY: '東京都',
+    KNG: '神奈川県',
+    NGT: '新潟県',
+    TYM: '富山県',
+    ISH: '石川県',
+    FKU: '福井県',
+    YMN: '山梨県',
+    NGN: '長野県',
+    GIF: '岐阜県',
+    SZK: '静岡県',
+    AIC: '愛知県',
+    MIE: '三重県',
+    SHG: '滋賀県',
+    KYO: '京都府',
+    OSK: '大阪府',
+    HYG: '兵庫県',
+    NRA: '奈良県',
+    WKM: '和歌山県',
+    TTR: '鳥取県',
+    SHM: '島根県',
+    OKY: '岡山県',
+    HRS: '広島県',
+    YMG: '山口県',
+    TSJ: '徳島県',
+    KGG: '香川県',
+    EHM: '愛媛県',
+    KCH: '高知県',
+    FKO: '福岡県',
+    SGA: '佐賀県',
+    NGS: '長崎県',
+    KMT: '熊本県',
+    OIT: '大分県',
+    MYZ: '宮崎県',
+    KGS: '鹿児島県',
+    OKN: '沖縄県',
+};
+
+export default function Prefecture() {
+    const prefectures = window.prefectureData ?? [];
+
+    return (
+        <div className="prefecture-map-container">
+            <JapanMap
+                onClick={(code) => {
+                    const name = prefectureCodes[code];
+
+                    const prefecture = prefectures.find(
+                        (item) => item.name === name
+                    );
+
+                    if (prefecture) {
+                        window.location.href = `/trips/${prefecture.id}`;
+                    }
+                }}
+                size="850px"
+                mapColor="#fffaf1"
+                strokeColor="#d3d1cc"
+                strokeWidth="1"
+                hoverColor="#f2e4b5"
+            />
+        </div>
+    );
+}

@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600&family=Zen+Old+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/prefectures.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.jsx'])
 </head>
 <body>
     <header class="site-header">
@@ -40,45 +41,18 @@
         </section>
 
         
-<section class="prefecture-grid" aria-label="都道府県一覧">
-    @forelse($prefectures as $prefecture)
-        @php
-            $photo = $prefecture->trips
-                ->flatMap(fn ($trip) => $trip->photos)
-                ->first();
-        @endphp
+        <section class="prefecture-map-section">
+            <div id="prefecture-map"></div>
+        </section>
 
-        <a
-            class="prefecture-card"
-            href="{{ route('trip.index', ['prefecture' => $prefecture->id]) }}"
-            aria-label="{{ $prefecture->name }}の旅行記録"
-        >
-            <span
-                class="prefecture-photo"
-                style="--prefecture-shape: url('{{ asset('images/prefectures/' . $prefecture->id . '.svg') }}')"
-            >
-                @if ($photo)
-                    <img
-                        src="{{ asset('storage/' . $photo->path) }}"
-                        alt=""
-                        loading="lazy"
-                    >
-                @else
-                    <span class="prefecture-photo-empty" aria-hidden="true">47</span>
-                @endif
-            </span>
-
-            <span class="prefecture-name">
-                {{ $prefecture->name }}
-            </span>
-        </a>
-
-    @empty
-        <p class="empty-message">
-            都道府県がまだ登録されていません。
-        </p>
-    @endforelse
-</section>
+        <script>
+            window.prefectureData = @json(
+                $prefectures->map(fn ($prefecture) => [
+                    'id' => $prefecture->id,
+                    'name' => $prefecture->name,
+                ])->values()
+            );
+        </script>
 
 
         <footer class="page-footer">

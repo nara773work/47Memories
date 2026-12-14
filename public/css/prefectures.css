@@ -439,3 +439,37 @@ a {
         rotateX(var(--tilt-y, 0deg))
         rotateY(var(--tilt-x, 0deg));
 }
+
+/* ========================================
+   Prefecture Map
+======================================== */
+
+.prefecture-map-section {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 40px auto 80px;
+}
+
+.prefecture-map-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.prefecture-map-result {
+    margin-bottom: 24px;
+    color: #514438;
+    text-align: center;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 18px;
+}
+
+.prefecture-map-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
