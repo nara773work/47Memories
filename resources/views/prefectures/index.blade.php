@@ -33,17 +33,28 @@
 
         @php
             $prefectureData = $prefectures->map(function ($prefecture) {
+                $representativePhotos = $prefecture->trips
+                    ->flatMap(function ($trip) {
+                        return $trip->photos;
+                    })
+                    ->take(2)
+                    ->map(function ($photo) {
+                        return asset('storage/' . $photo->path);
+                    })
+                    ->values();
+
                 return [
                     'id' => $prefecture->id,
                     'name' => $prefecture->name,
                     'trip_count' => $prefecture->trips_count,
+                    'index' => $representativePhotos,
                 ];
             })->values();
         @endphp
 
-        <script>
-            window.prefectureData = {{ Illuminate\Support\Js::from($prefectureData) }};
-        </script>
+<script>
+    window.prefectureData = {{ Illuminate\Support\Js::from($prefectureData) }};
+</script>
 
 
         <footer class="page-footer">

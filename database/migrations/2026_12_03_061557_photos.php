@@ -24,7 +24,7 @@ return new class extends Migration
             $table->string('caption', 50)->nullable();
             $table->integer('sort');
             $table->string('index')
-                ->nullable();
+                ->nullable(); //1ならば代表写真
             $table->timestamps();
         });
     }

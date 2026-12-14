@@ -16,6 +16,7 @@ class Photo extends Model
         'caption',
         'sort',
         'photo_category_id',
+        'index',
     ];
 
     public function trip(): belongsTo
