@@ -486,7 +486,7 @@ a {
 .prefecture-popup {
     position: absolute;
     top: 50%;
-    right: -60px;
+    right: 60px;
     transform: translateY(-50%);
     width: 420px;
     padding: 10px;
@@ -538,4 +538,22 @@ a {
     object-fit: cover;
     border-radius: 10px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.prefecture-photo-left,
+.prefecture-photo-right {
+    width: 540px; /* 表示サイズに合わせて固定 */
+    flex-shrink: 0;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    margin-left: -300px;
+}
+
+.prefecture-photo-left img,
+.prefecture-photo-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: translateZ(0); /* レイヤー分離で描画を安定 */
 }

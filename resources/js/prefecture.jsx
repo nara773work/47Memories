@@ -1,6 +1,5 @@
-
 import JapanMap from 'react-svgmap-japan';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 
 const prefectureCodes = {
     HOK: '北海道',
@@ -52,34 +51,92 @@ const prefectureCodes = {
     OKN: '沖縄県',
 };
 
+const getPrefectureColor = (count) => {
+    if (count === 0) return '#fffaf1';
+    if (count <= 2) return '#b1e6ab';
+    if (count <= 5) return '#51ca65';
+    if (count <= 10) return '#1f8f2b';
+    return '#ab6b2b';
+};
+
 export default function Prefecture() {
-    const prefectures = window.prefectureData ?? [];
+    // 配列参照を安定化
+    const prefectures = useMemo(() => window.prefectureData ?? [], []);
 
     const [hoveredPrefecture, setHoveredPrefecture] = useState(null);
+
+    // 都道府県名からデータを素早く引けるMapを作成
+    const prefectureByName = useMemo(() => {
+        const map = new Map();
+        prefectures.forEach((item) => {
+            map.set(item.name, item);
+        });
+        return map;
+    }, [prefectures]);
+
+    // 代表画像を事前読み込みしてホバー時の表示遅延・ちらつきを軽減
+    useEffect(() => {
+        const preloadedImages = [];
+
+        prefectures.forEach((pref) => {
+            const urls = pref?.index ?? [];
+            urls.slice(0, 2).forEach((src) => {
+                if (!src) return;
+                const img = new Image();
+                img.decoding = 'async';
+                img.src = src;
+                preloadedImages.push(img);
+            });
+        });
+
+        return () => {
+            preloadedImages.length = 0;
+        };
+    }, [prefectures]);
 
     useEffect(() => {
         const paths = document.querySelectorAll(
             '.prefecture-map-container svg path'
         );
 
-        const handleMouseEnter = (event) => {
-            const code = event.currentTarget.id;
-            const name = prefectureCodes[code];
-
-            const prefecture = prefectures.find(
-                (item) => item.name === name
-            );
-
-            console.log('ホバーした都道府県:', prefecture);
-
-            setHoveredPrefecture(prefecture ?? null);
+        const getPrefecture = (path) => {
+            const name = prefectureCodes[path.id];
+            return name ? prefectureByName.get(name) : undefined;
         };
 
-        const handleMouseLeave = () => {
+        const applyColor = (path, isHovered = false) => {
+            const prefecture = getPrefecture(path);
+            const count = prefecture?.trip_count ?? 0;
+
+            const normalColor = getPrefectureColor(count);
+            const hoverColor = '#e2f5dc';
+
+            path.style.setProperty(
+                'fill',
+                isHovered ? hoverColor : normalColor,
+                'important'
+            );
+        };
+
+        const handleMouseEnter = (event) => {
+            const path = event.currentTarget;
+            const prefecture = getPrefecture(path) ?? null;
+
+            setHoveredPrefecture((prev) =>
+                prev?.name === prefecture?.name ? prev : prefecture
+            );
+            applyColor(path, true);
+        };
+
+        const handleMouseLeave = (event) => {
+            const path = event.currentTarget;
+
             setHoveredPrefecture(null);
+            applyColor(path, false);
         };
 
         paths.forEach((path) => {
+            applyColor(path, false);
             path.addEventListener('mouseenter', handleMouseEnter);
             path.addEventListener('mouseleave', handleMouseLeave);
         });
@@ -90,17 +147,21 @@ export default function Prefecture() {
                 path.removeEventListener('mouseleave', handleMouseLeave);
             });
         };
-    }, [prefectures]);
+    }, [prefectureByName]);
+
+    const leftPhotoSrc = hoveredPrefecture?.index?.[0] ?? '';
+    const rightPhotoSrc = hoveredPrefecture?.index?.[1] ?? '';
 
     return (
         <div className="prefecture-map-container">
-
             {/* 左側の代表写真 */}
             <div className="prefecture-photo-left">
-                {hoveredPrefecture?.index?.[0] && (
+                {leftPhotoSrc && (
                     <img
-                        src={hoveredPrefecture.index[0]}
+                        key={leftPhotoSrc}
+                        src={leftPhotoSrc}
                         alt={`${hoveredPrefecture.name}の旅行写真1`}
+                        decoding="async"
                     />
                 )}
             </div>
@@ -110,10 +171,9 @@ export default function Prefecture() {
                 <JapanMap
                     onClick={(code) => {
                         const name = prefectureCodes[code];
-
-                        const prefecture = prefectures.find(
-                            (item) => item.name === name
-                        );
+                        const prefecture = name
+                            ? prefectureByName.get(name)
+                            : undefined;
 
                         if (prefecture) {
                             window.location.href = `/trips/${prefecture.id}`;
@@ -123,20 +183,20 @@ export default function Prefecture() {
                     mapColor="#fffaf1"
                     strokeColor="#d3d1cc"
                     strokeWidth="1"
-                    hoverColor="#f2e4b5"
                 />
             </div>
 
             {/* 右側の代表写真 */}
             <div className="prefecture-photo-right">
-                {hoveredPrefecture?.index?.[1] && (
+                {rightPhotoSrc && (
                     <img
-                        src={hoveredPrefecture.index[1]}
+                        key={rightPhotoSrc}
+                        src={rightPhotoSrc}
                         alt={`${hoveredPrefecture.name}の旅行写真2`}
+                        decoding="async"
                     />
                 )}
             </div>
-
         </div>
     );
 }
