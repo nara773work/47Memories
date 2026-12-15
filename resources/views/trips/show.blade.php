@@ -173,7 +173,7 @@
                         $keepsakeSlides = $trip->memorabilia->chunk(2);
                     @endphp
 
-                    <div class="keepsake-slideshow" data-photo-slideshow>
+                    <div class="keepsake-slideshow" data-keepsake-slideshow>
                         @forelse ($keepsakeSlides as $slide)
                             <div class="slideshow-slide {{ $loop->first ? 'is-active' : '' }}">
                                 <div class="ticket-grid">
@@ -202,29 +202,29 @@
                             </p>
                         @endforelse
 
-                        @if ($keepsakeSlides->count() > 0)
-                            <div class="slideshow-controls">
-                                <button
-                                    class="album-turn"
-                                    type="button"
-                                    data-slide-prev
-                                    aria-label="前のページ"
-                                >‹</button>
+                        
+                    <div class="slideshow-controls">
+                        <button
+                            class="album-turn"
+                            type="button"
+                            data-keepsake-prev
+                            aria-label="前のページ"
+                        >‹</button>
 
-                                <span class="album-page-label" aria-live="polite">
-                                    <span data-slide-current>1</span>
-                                    /
-                                    <span data-slide-total>{{ $keepsakeSlides->count() }}</span>
-                                </span>
+                        <span class="album-page-label" aria-live="polite">
+                            <span data-keepsake-current>1</span>
+                            /
+                            <span data-keepsake-total>{{ $keepsakeSlides->count() }}</span>
+                        </span>
 
-                                <button
-                                    class="album-turn"
-                                    type="button"
-                                    data-slide-next
-                                    aria-label="次のページ"
-                                >›</button>
-                            </div>
-                        @endif
+                        <button
+                            class="album-turn"
+                            type="button"
+                            data-keepsake-next
+                            aria-label="次のページ"
+                        >›</button>
+                    </div>
+
                     </div>
                 </section>
 

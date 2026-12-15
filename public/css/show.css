@@ -1148,12 +1148,12 @@ a.album-turn:hover {
 }
 
 .memory-ticket {
-  min-height: 360px;
-  padding: 22px;
+  min-height: 260px;
+  padding: 0px;
 }
 
 .ticket-grid {
-  gap: 16px;
+  gap: 0px;
 }
 
 .ticket-image {
@@ -1211,7 +1211,7 @@ a.album-turn:hover {
 
 .memory-side-bottom > .memory-card {
   min-width: 0;
-  height: auto;
+  height: 100px;
   margin: 0;
 }
 
@@ -1399,3 +1399,67 @@ a.album-turn:hover {
     overflow-wrap: anywhere;
 }
 
+/* ========================================
+   旅のかけら：はみ出し防止
+======================================== */
+
+.memory-ticket {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.keepsake-slideshow {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.keepsake-slideshow > .slideshow-slide {
+    display: none;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.keepsake-slideshow > .slideshow-slide.is-active {
+    display: block;
+}
+
+.keepsake-slideshow .ticket-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+}
+
+.keepsake-slideshow .ticket-item {
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+}
+
+.keepsake-slideshow .ticket-image {
+    width: 80%;
+    overflow: hidden;
+}
+
+.keepsake-slideshow .ticket-image img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: calc(100%);
+    object-fit: contain;
+}
+
+.keepsake-slideshow .slideshow-controls {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 560px) {
+    .keepsake-slideshow .ticket-image img {
+        height: 110px;
+    }
+}
