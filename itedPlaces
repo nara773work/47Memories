@@ -1,0 +1,31 @@
+[90m= [39m[34;4mApp\Models\Trip[39;24m {#8019
+    [34mid[39m: [35m1[39m,
+    [34mprefecture_id[39m: [35m22[39m,
+    [34mstart_date[39m: [32m"[39m[32m2026-10-10[39m[32m"[39m,
+    [34mend_date[39m: [32m"[39m[32m2026-10-11[39m[32m"[39m,
+    [34mtitle[39m: [32m"[39m[32m熱海旅行[39m[32m"[39m,
+    [34mdiary[39m: [32m"[39m[32m熱海の街並みや温泉を楽しんだ旅行。[39m[32m"[39m,
+    [34msteps[39m: [36mnull[39m,
+    [34mcreated_at[39m: [32m"[39m[32m2026-12-15 01:26:00[39m[32m"[39m,
+    [34mupdated_at[39m: [32m"[39m[32m2026-12-15 01:26:00[39m[32m"[39m,
+    [34mvisitedPlaces[39m: [34;4mIlluminate\Database\Eloquent\Collection[39;24m {#8026
+      [34mall[39m: [
+        [34;4mApp\Models\VisitedPlace[39;24m {#8027
+          [34mid[39m: [35m1037[39m,
+          [34mprefecture_id[39m: [35m22[39m,
+          [34mname[39m: [32m"[39m[32m伊豆市[39m[32m"[39m,
+          [34mlatitude[39m: [32m"[39m[32m34.9765910[39m[32m"[39m,
+          [34mlongitude[39m: [32m"[39m[32m138.9467150[39m[32m"[39m,
+          [34mcode[39m: [35m222224[39m,
+          [34mcreated_at[39m: [32m"[39m[32m2026-12-15 01:26:01[39m[32m"[39m,
+          [34mupdated_at[39m: [32m"[39m[32m2026-12-15 01:26:01[39m[32m"[39m,
+          [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8028
+            [34mtrip_id[39m: [35m1[39m,
+            [34mvisited_place_id[39m: [35m1037[39m,
+            [34mcreated_at[39m: [32m"[39m[32m2026-12-15 01:51:28[39m[32m"[39m,
+            [34mupdated_at[39m: [32m"[39m[32m2026-12-15 01:51:28[39m[32m"[39m,
+          },
+        },
+      ],
+    },
+  }

@@ -4,22 +4,29 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\belongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class VisitedPlace extends Model
 {
     use HasFactory;
 
     protected $fillable = [
-        'trip_id',
-        'place_name',
+        'prefecture_id',
+        'name',
         'latitude',
         'longitude',
-        'external_place_id',
+        'code',
     ];
 
-    public function trip(): belongsTo
+    public function prefecture(): BelongsTo
     {
-        return $this->belongsTo(Trip::class);
+        return $this->belongsTo(Prefecture::class);
+    }
+
+    public function trips(): BelongsToMany
+    {
+        return $this->belongsToMany(Trip::class)
+            ->withTimestamps();
     }
 }

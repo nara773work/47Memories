@@ -8,6 +8,7 @@ use App\Models\Photo;
 use App\Models\PhotoCategory;
 use App\Models\Prefecture;
 use App\Models\Trip;
+use App\Models\VisitedPlace;
 use App\UseCases\Trip\DeleteTripMediaAction;
 use App\UseCases\Trip\SaveTripMediaAction;
 use Illuminate\Http\Request;
@@ -44,6 +45,7 @@ class TripController extends Controller
         $trip->load([
             'photos',
             'memorabilia',
+             'visitedPlaces',
         ]);
 
         $photos = $trip->photos()
@@ -108,8 +110,9 @@ class TripController extends Controller
     {
         $trip->load(['prefecture', 'photos', 'memorabilia']);
         $photoCategories = PhotoCategory::orderBy('id')->get();
+        $visitedPlace = VisitedPlace::orderBy('id')->get();
 
-        return view('trips.edit', compact('trip', 'photoCategories'));
+        return view('trips.edit', compact('trip', 'photoCategories','visitedPlace'));
     }
 
     /**

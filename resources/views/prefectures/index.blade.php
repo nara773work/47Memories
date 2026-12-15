@@ -8,7 +8,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600&family=Zen+Old+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/prefectures.css') }}">
-    @vite(['resources/css/app.css', 'resources/js/app.jsx'])
+    @viteReactRefresh
+    @vite([
+        'resources/css/app.css',
+        'resources/js/app.jsx',
+    ])
 </head>
 <body>
     <header class="site-header">
@@ -25,7 +29,6 @@
             </div>
             <span class="list-count">{{ $prefectures->count() }} <small>PLACES</small></span>
         </section>
-
         
         <section class="prefecture-map-section">
             <div id="prefecture-map"></div>

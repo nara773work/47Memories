@@ -15,5 +15,6 @@ class DatabaseSeeder extends Seeder
         $this->call(PrefectureSeeder::class);
         $this->call(PhotoCategorySeeder::class);
         $this->call(TripSeeder::class);
+        $this->call(VisitedPlaceSeeder::class);
     }
 }

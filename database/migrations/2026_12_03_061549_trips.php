@@ -20,6 +20,7 @@ return new class extends Migration
             $table->date('end_date')->nullable();
             $table->string('title', 50);
             $table->text('diary', 200)->nullable();
+            $table->integer('steps')->nullable();
             $table->timestamps();
         });
     }

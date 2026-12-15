@@ -56,7 +56,7 @@ const getPrefectureColor = (count) => {
     if (count <= 2) return '#b1e6ab';
     if (count <= 5) return '#51ca65';
     if (count <= 10) return '#1f8f2b';
-    return '#ab6b2b';
+    return '#1d7014';
 };
 
 export default function Prefecture() {
@@ -109,7 +109,7 @@ export default function Prefecture() {
             const count = prefecture?.trip_count ?? 0;
 
             const normalColor = getPrefectureColor(count);
-            const hoverColor = '#e2f5dc';
+            const hoverColor = '#ffc859';
 
             path.style.setProperty(
                 'fill',

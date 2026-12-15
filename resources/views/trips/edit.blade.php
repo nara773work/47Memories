@@ -8,13 +8,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Klee+One:wght@400;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="{{ asset('css/common.css') }}">
     <link rel="stylesheet" href="{{ asset('css/trips.css') }}">
 </head>
+
 <body>
     <x-header :prefecture="$trip->prefecture" active="trips" />
 
     <main class="site-main form-main edit-main">
+
         <div class="crumbs">
             <a href="{{ route('trip.index', ['prefecture' => $trip->prefecture->id]) }}">
                 {{ $trip->prefecture->name }}の旅
@@ -38,6 +41,7 @@
             @csrf
             @method('PUT')
 
+            {{-- 01 旅の基本情報 --}}
             <section class="form-section journal-form-card">
                 <div class="form-section-heading">
                     <span>01</span>
@@ -92,6 +96,7 @@
                 </div>
             </section>
 
+            {{-- 02 写真アルバム --}}
             <section class="form-section journal-form-card">
                 <div class="form-section-heading">
                     <span>02</span>
@@ -138,6 +143,7 @@
                                         <span>アルバムのインデックス</span>
                                         <select name="photo_updates[{{ $photo->id }}][photo_category_id]">
                                             <option value="">カテゴリなし</option>
+
                                             @foreach ($photoCategories as $category)
                                                 <option
                                                     value="{{ $category->id }}"
@@ -153,7 +159,7 @@
                                         <input
                                             type="checkbox"
                                             name="photo_updates[{{ $photo->id }}][index]"
-                                            value="true"
+                                            value="1"
                                             @checked(old('photo_updates.'.$photo->id.'.index', $photo->index))
                                         >
                                         代表写真にする
@@ -176,16 +182,41 @@
                         accept="image/*"
                         multiple
                     >
-                    <small class="field-help">追加分は既存写真の後ろに登録されます。最大40枚まで。</small>
+                    <small class="field-help">
+                        追加分は既存写真の後ろに登録されます。最大40枚まで。
+                    </small>
+
                     @error('photos')
                         <small class="field-error">{{ $message }}</small>
                     @enderror
+
                     @error('photos.*')
                         <small class="field-error">{{ $message }}</small>
                     @enderror
                 </label>
             </section>
 
+            {{-- 03 旅の日記 --}}
+            <section class="form-section journal-form-card">
+                <div class="form-section-heading">
+                    <span>03</span>
+                    <div>
+                        <h2>旅の日記</h2>
+                        <p>あとから思い出したことも書き足せます。</p>
+                    </div>
+                </div>
+
+                <label class="field field-wide">
+                    <span>日記</span>
+                    <textarea name="diary" rows="8">{{ old('diary', $trip->diary) }}</textarea>
+
+                    @error('diary')
+                        <small class="field-error">{{ $message }}</small>
+                    @enderror
+                </label>
+            </section>
+
+            {{-- 04 チケット・旅のかけら --}}
             <section class="form-section journal-form-card">
                 <div class="form-section-heading">
                     <span>04</span>
@@ -205,35 +236,53 @@
                         accept="image/*"
                         multiple
                     >
+
                     <small class="field-help">最大10枚まで追加できます。</small>
                     <small class="field-error" id="memorabilia-error" hidden></small>
+
                     @error('memorabilia')
                         <small class="field-error">{{ $message }}</small>
                     @enderror
+
                     @error('memorabilia.*')
                         <small class="field-error">{{ $message }}</small>
                     @enderror
                 </label>
             </section>
 
+            {{-- 05 歩数 --}}
             <section class="form-section journal-form-card">
                 <div class="form-section-heading">
-                    <span>03</span>
+                    <span>05</span>
                     <div>
-                        <h2>旅の日記</h2>
-                        <p>あとから思い出したことも書き足せます。</p>
+                        <h2>歩いた歩数 🐾</h2>
+                        <p>今回の旅行で歩いた歩数を記録します。</p>
                     </div>
                 </div>
 
-                <label class="field field-wide">
-                    <span>日記</span>
-                    <textarea name="diary" rows="8">{{ old('diary', $trip->diary) }}</textarea>
-                    @error('diary')
+                <label class="field field-wide" for="steps">
+                    <span>歩数</span>
+
+                    <div class="steps-input-group">
+                        <input
+                            type="number"
+                            id="steps"
+                            name="steps"
+                            min="0"
+                            max="1000000"
+                            value="{{ old('steps', $trip->steps ?? '') }}"
+                            placeholder="例：12500"
+                        >
+                        <span>歩</span>
+                    </div>
+
+                    @error('steps')
                         <small class="field-error">{{ $message }}</small>
                     @enderror
                 </label>
             </section>
 
+            {{-- 保存ボタン --}}
             <div class="form-actions">
                 <a
                     class="button button-light"
@@ -241,12 +290,15 @@
                         'prefecture' => $trip->prefecture->id,
                         'trip' => $trip->id,
                     ]) }}"
-                >キャンセル</a>
+                >
+                    キャンセル
+                </a>
 
                 <button class="button button-dark" type="submit">
                     変更を保存 <span>↗</span>
                 </button>
             </div>
+
         </form>
     </main>
 </body>
