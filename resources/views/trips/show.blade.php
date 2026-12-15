@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @viteReactRefresh
     @vite([
-        'resources/css/app.css',
-        'resources/js/app.jsx',
-        'resources/js/visitedPlace.js',
+    'resources/css/app.css',
+    'resources/js/app.jsx',
+    'resources/js/visitedPlace.js',
+    'resources/js/photoAlbum.js'
     ])
 
     <title>{{ $trip->title }}｜{{ $prefecture->name }}旅行 | 47Memories</title>
@@ -63,90 +64,102 @@
         <div class="memory-layout">
 
             {{-- 01 写真アルバム --}}
-            <section class="memory-card memory-album">
-                <p class="memory-kicker">01 / ALBUM</p>
+            
+{{-- 01 写真アルバム --}}
+<section class="memory-card memory-album" data-photo-album>
+    <p class="memory-kicker">01 / ALBUM</p>
 
-                <div class="memory-section-heading">
-                    <h2>旅のアルバム</h2>
+    <div class="memory-section-heading">
+        <h2>旅のアルバム</h2>
 
-                    <span class="memory-count">
-                        {{ $photos->count() }} PHOTOS
-                    </span>
-                </div>
+        <span class="memory-count">
+            {{ $photos->count() }} PHOTOS
+        </span>
+    </div>
 
-                <div class="album-index" aria-label="写真カテゴリー">
-                    <span class="index-tab index-tab-all">ALL</span>
+    {{-- 写真カテゴリー --}}
+    <div class="album-index" aria-label="写真カテゴリー">
+        <button
+            type="button"
+            class="index-tab index-tab-all is-active"
+            data-album-category=""
+            aria-pressed="true"
+        >
+            ALL
+        </button>
 
-                    @foreach ($photoCategories as $category)
-                        <span class="index-tab">
-                            {{ $category->name }}
-                        </span>
+        @foreach ($photoCategories as $category)
+            <button
+                type="button"
+                class="index-tab"
+                data-album-category="{{ $category->id }}"
+                aria-pressed="false"
+            >
+                {{ $category->name }}
+            </button>
+        @endforeach
+    </div>
+
+    <div class="album-book">
+        <div class="album-paper">
+            <div class="photo-slideshow">
+
+                {{-- 写真一覧 --}}
+                <div class="album-spread" data-album-spread>
+                    @foreach ($photos as $photo)
+                        <figure
+                            class="slideshow-slide"
+                            data-album-photo
+                            data-photo-category-id="{{ $photo->photo_category_id ?? '' }}"
+                        >
+                            <div class="slideshow-photo">
+                                <img
+                                    src="{{ asset('storage/' . $photo->path) }}"
+                                    alt="{{ $photo->caption ?: '旅行の写真' }}"
+                                    loading="{{ $loop->first ? 'eager' : 'lazy' }}"
+                                >
+                            </div>
+
+                            <figcaption class="slideshow-caption">
+                                {{ $photo->caption ?: '旅の写真' }}
+                            </figcaption>
+                        </figure>
                     @endforeach
                 </div>
 
-                <div class="album-book">
-                    <div class="album-paper">
-                        <div class="photo-slideshow" data-photo-slideshow>
-                            <div class="album-spread">
+                {{-- 写真がない場合 --}}
+                <p class="album-empty" data-album-empty hidden>
+                    写真を添えると、旅のページができあがります。
+                </p>
 
-                                @forelse ($photos->chunk(2) as $photoPair)
-                                    <div
-                                        class="album-spread-page {{ $loop->first ? 'is-active' : '' }}"
-                                        data-spread="{{ $loop->index }}"
-                                    >
+                {{-- ページ送り --}}
+                <div class="slideshow-controls" data-album-controls>
+                    <button
+                        class="album-turn"
+                        type="button"
+                        data-album-prev
+                        aria-label="前のページ"
+                    >‹</button>
 
-                                        @foreach ($photoPair as $photo)
-                                            <figure class="slideshow-slide">
-                                                <div class="slideshow-photo">
-                                                    <img
-                                                        src="{{ asset('storage/' . $photo->path) }}"
-                                                        alt="{{ $photo->caption ?: '旅行の写真' }}"
-                                                        loading="{{ $loop->parent->first ? 'eager' : 'lazy' }}"
-                                                    >
-                                                </div>
+                    <span class="album-page-label" aria-live="polite">
+                        <span data-album-current>1</span>
+                        /
+                        <span data-album-total>1</span>
+                    </span>
 
-                                                <figcaption class="slideshow-caption">
-                                                    {{ $photo->caption ?: '旅の写真' }}
-                                                </figcaption>
-                                            </figure>
-                                        @endforeach
-
-                                    </div>
-                                @empty
-                                    <p class="album-empty">
-                                        写真を添えると、旅のページができあがります。
-                                    </p>
-                                @endforelse
-
-                            </div>
-
-                            @if ($photos->count() > 0)
-                                <div class="slideshow-controls">
-                                    <button
-                                        class="album-turn"
-                                        type="button"
-                                        data-slide-prev
-                                        aria-label="前のページ"
-                                    >‹</button>
-
-                                    <span class="album-page-label" aria-live="polite">
-                                        <span data-slide-current>1</span>
-                                        /
-                                        <span>{{ ceil($photos->count() / 2) }}</span>
-                                    </span>
-
-                                    <button
-                                        class="album-turn"
-                                        type="button"
-                                        data-slide-next
-                                        aria-label="次のページ"
-                                    >›</button>
-                                </div>
-                            @endif
-                        </div>
-                    </div>
+                    <button
+                        class="album-turn"
+                        type="button"
+                        data-album-next
+                        aria-label="次のページ"
+                    >›</button>
                 </div>
-            </section>
+
+            </div>
+        </div>
+    </div>
+</section>
+
 
             {{-- 右側 --}}
             <aside class="memory-side">

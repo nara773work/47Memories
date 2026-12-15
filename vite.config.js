@@ -10,6 +10,7 @@ export default defineConfig({
                 'resources/css/app.css',
                 'resources/js/app.jsx',
                 'resources/js/visitedPlace.js',
+                'resources/js/photoAlbum.js',
             ],
             refresh: true,
         }),
