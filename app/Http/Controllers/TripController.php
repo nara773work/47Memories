@@ -8,6 +8,7 @@ use App\Models\Photo;
 use App\Models\PhotoCategory;
 use App\Models\Prefecture;
 use App\Models\Trip;
+use App\Models\VisitedPlace;
 use App\UseCases\Trip\DeleteTripMediaAction;
 use App\UseCases\Trip\SaveTripMediaAction;
 use Illuminate\Http\Request;
@@ -44,6 +45,7 @@ class TripController extends Controller
         $trip->load([
             'photos',
             'memorabilia',
+             'visitedPlaces',
         ]);
 
         $photos = $trip->photos()
@@ -108,8 +110,9 @@ class TripController extends Controller
     {
         $trip->load(['prefecture', 'photos', 'memorabilia']);
         $photoCategories = PhotoCategory::orderBy('id')->get();
+        $visitedPlace = VisitedPlace::orderBy('id')->get();
 
-        return view('trips.edit', compact('trip', 'photoCategories'));
+        return view('trips.edit', compact('trip', 'photoCategories','visitedPlace'));
     }
 
     /**
@@ -117,29 +120,50 @@ class TripController extends Controller
      *
      * 写真やチケットの保存処理をActionに分離
      */
-    public function update(
-        TripRequest $request,
-        Trip $trip,
-        SaveTripMediaAction $action)
-    {
-        $data = $request->validated();
+    
+public function update(
+    TripRequest $request,
+    Trip $trip,
+    SaveTripMediaAction $action
+) {
+    $data = $request->validated();
 
-        $photos = $data['photos'] ?? [];
-        $memorabilia = $data['memorabilia'] ?? [];
+    $photos = $data['photos'] ?? [];
+    $memorabilia = $data['memorabilia'] ?? [];
+    $photoUpdates = $request->input('photo_updates', []);
 
-        unset($data['photos'], $data['memorabilia']);
+    unset(
+        $data['photos'],
+        $data['memorabilia'],
+        $data['photo_updates']
+    );
 
-        $trip->update($data);
+    $trip->update($data);
 
-        $action($trip, $photos, $memorabilia);
+    // 既存写真の代表写真設定を更新
+    foreach ($photoUpdates as $photoId => $photoData) {
+        $photo = $trip->photos()->find($photoId);
 
-        return redirect()
-            ->route('trip.show', [
-                'prefecture' => $trip->prefecture_id,
-                'trip' => $trip->id,
-            ])
-            ->with('message', '旅行記録を更新しました📚');
+        if ($photo) {
+        $photo->update([
+            'index' => filter_var(
+                $photoData['index'] ?? false,
+                FILTER_VALIDATE_BOOLEAN
+            ) ? '1' : '0',
+        ]);
     }
+    }
+
+    $action($trip, $photos, $memorabilia);
+
+    return redirect()
+        ->route('trip.show', [
+            'prefecture' => $trip->prefecture_id,
+            'trip' => $trip->id,
+        ])
+        ->with('message', '旅行記録を更新しました📚');
+}
+
 
     /**
      * キャプションの保存処理

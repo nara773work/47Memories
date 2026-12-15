@@ -3,6 +3,12 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    @viteReactRefresh
+    @vite([
+        'resources/css/app.css',
+        'resources/js/app.jsx',
+        'resources/js/visitedPlace.js',
+    ])
 
     <title>{{ $trip->title }}｜{{ $prefecture->name }}旅行 | 47Memories</title>
 
@@ -16,12 +22,15 @@
     <link rel="stylesheet" href="{{ asset('css/common.css') }}">
     <link rel="stylesheet" href="{{ asset('css/show.css') }}">
 
-    <script src="{{ asset('js/show.js') }}" defer></script>
+
 </head>
+
 <body>
     <x-header :prefecture="$prefecture" active="trips" />
 
     <main class="travel-main">
+
+        {{-- 旅行タイトル --}}
         <section class="travel-hero">
             <div class="travel-hero-copy">
 
@@ -52,7 +61,8 @@
         </section>
 
         <div class="memory-layout">
-            {{-- 写真アルバム --}}
+
+            {{-- 01 写真アルバム --}}
             <section class="memory-card memory-album">
                 <p class="memory-kicker">01 / ALBUM</p>
 
@@ -75,279 +85,358 @@
                 </div>
 
                 <div class="album-book">
-<div class="album-paper">
-    <div class="photo-slideshow" data-photo-slideshow>
-        <div class="album-spread">
-            @forelse ($photos->chunk(2) as $photoPair)
-                <div class="album-spread-page {{ $loop->first ? 'is-active' : '' }}"
-                    data-spread="{{ $loop->index }}">
+                    <div class="album-paper">
+                        <div class="photo-slideshow" data-photo-slideshow>
+                            <div class="album-spread">
 
-                    @foreach ($photoPair as $photo)
-                        <figure class="slideshow-slide">
-                            <div class="slideshow-photo">
-                                <img
-                                    src="{{ asset('storage/' . $photo->path) }}"
-                                    alt="{{ $photo->caption ?: '旅行の写真' }}"
-                                    loading="{{ $loop->parent->first ? 'eager' : 'lazy' }}"
-                                >
+                                @forelse ($photos->chunk(2) as $photoPair)
+                                    <div
+                                        class="album-spread-page {{ $loop->first ? 'is-active' : '' }}"
+                                        data-spread="{{ $loop->index }}"
+                                    >
+
+                                        @foreach ($photoPair as $photo)
+                                            <figure class="slideshow-slide">
+                                                <div class="slideshow-photo">
+                                                    <img
+                                                        src="{{ asset('storage/' . $photo->path) }}"
+                                                        alt="{{ $photo->caption ?: '旅行の写真' }}"
+                                                        loading="{{ $loop->parent->first ? 'eager' : 'lazy' }}"
+                                                    >
+                                                </div>
+
+                                                <figcaption class="slideshow-caption">
+                                                    {{ $photo->caption ?: '旅の写真' }}
+                                                </figcaption>
+                                            </figure>
+                                        @endforeach
+
+                                    </div>
+                                @empty
+                                    <p class="album-empty">
+                                        写真を添えると、旅のページができあがります。
+                                    </p>
+                                @endforelse
+
                             </div>
 
-                            <figcaption class="slideshow-caption">
-                                {{ $photo->caption ?: '旅の写真' }}
-                            </figcaption>
-                        </figure>
-                    @endforeach
+                            @if ($photos->count() > 0)
+                                <div class="slideshow-controls">
+                                    <button
+                                        class="album-turn"
+                                        type="button"
+                                        data-slide-prev
+                                        aria-label="前のページ"
+                                    >‹</button>
 
-                </div>
-            @empty
-                <p class="album-empty">
-                    写真を添えると、旅のページができあがります。
-                </p>
-            @endforelse
-        </div>
+                                    <span class="album-page-label" aria-live="polite">
+                                        <span data-slide-current>1</span>
+                                        /
+                                        <span>{{ ceil($photos->count() / 2) }}</span>
+                                    </span>
 
-        @if ($photos->count() > 0)
-            <div class="slideshow-controls">
-                <button
-                    class="album-turn"
-                    type="button"
-                    data-slide-prev
-                    aria-label="前のページ"
-                >‹</button>
-
-                <span class="album-page-label" aria-live="polite">
-                    <span data-slide-current>1</span>
-                    /
-                    <span>{{ ceil($photos->count() / 2) }}</span>
-                </span>
-
-                <button
-                    class="album-turn"
-                    type="button"
-                    data-slide-next
-                    aria-label="次のページ"
-                >›</button>
-            </div>
-        @endif
-    </div>
-</div>
+                                    <button
+                                        class="album-turn"
+                                        type="button"
+                                        data-slide-next
+                                        aria-label="次のページ"
+                                    >›</button>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
                 </div>
             </section>
 
+            {{-- 右側 --}}
             <aside class="memory-side">
-    <section class="memory-card memory-ticket">
-        <p class="memory-kicker">02 / KEEPSAKES</p>
-        <h2>旅のかけら</h2>
 
-        @php
-            $keepsakeSlides = $trip->memorabilia->chunk(2);
-        @endphp
+                {{-- 02 旅のかけら --}}
+                <section class="memory-card memory-ticket">
+                    <p class="memory-kicker">02 / KEEPSAKES</p>
+                    <h2>旅のかけら</h2>
 
-        <div class="keepsake-slideshow" data-photo-slideshow>
-            @forelse ($keepsakeSlides as $slide)
-                <div class="slideshow-slide {{ $loop->first ? 'is-active' : '' }}">
-                    <div class="ticket-grid">
-                        @foreach ($slide as $item)
-                            <figure class="ticket-item">
-                                <div class="ticket-image">
-                                    <img
-                                        src="{{ asset('storage/' . $item->path) }}"
-                                        alt="{{ $item->caption ?: '旅のチケット' }}"
-                                        loading="{{ $loop->parent->first ? 'eager' : 'lazy' }}"
-                                    >
+                    @php
+                        $keepsakeSlides = $trip->memorabilia->chunk(2);
+                    @endphp
+
+                    <div class="keepsake-slideshow" data-photo-slideshow>
+                        @forelse ($keepsakeSlides as $slide)
+                            <div class="slideshow-slide {{ $loop->first ? 'is-active' : '' }}">
+                                <div class="ticket-grid">
+
+                                    @foreach ($slide as $item)
+                                        <figure class="ticket-item">
+                                            <div class="ticket-image">
+                                                <img
+                                                    src="{{ asset('storage/' . $item->path) }}"
+                                                    alt="{{ $item->caption ?: '旅のチケット' }}"
+                                                    loading="{{ $loop->parent->first ? 'eager' : 'lazy' }}"
+                                                >
+                                            </div>
+
+                                            <figcaption>
+                                                {{ $item->caption ?: '旅のかけら' }}
+                                            </figcaption>
+                                        </figure>
+                                    @endforeach
+
                                 </div>
-                                <figcaption>
-                                    {{ $item->caption ?: '旅のかけら' }}
-                                </figcaption>
-                            </figure>
-                        @endforeach
+                            </div>
+                        @empty
+                            <p class="memory-note">
+                                旅のかけらは、ここに並びます。
+                            </p>
+                        @endforelse
+
+                        @if ($keepsakeSlides->count() > 0)
+                            <div class="slideshow-controls">
+                                <button
+                                    class="album-turn"
+                                    type="button"
+                                    data-slide-prev
+                                    aria-label="前のページ"
+                                >‹</button>
+
+                                <span class="album-page-label" aria-live="polite">
+                                    <span data-slide-current>1</span>
+                                    /
+                                    <span data-slide-total>{{ $keepsakeSlides->count() }}</span>
+                                </span>
+
+                                <button
+                                    class="album-turn"
+                                    type="button"
+                                    data-slide-next
+                                    aria-label="次のページ"
+                                >›</button>
+                            </div>
+                        @endif
                     </div>
+                </section>
+
+                <div class="memory-side-bottom">
+
+                    {{-- 03 ToDoリスト --}}
+                    <section class="memory-card memory-todo">
+                        <p class="memory-kicker">03 / LITTLE NOTES</p>
+                        <h2>ToDoリスト</h2>
+
+                        <form
+                            action="{{ route('todo.store', ['prefecture' => $prefecture->id, 'trip' => $trip->id]) }}"
+                            method="POST"
+                            class="todo-form"
+                        >
+                            @csrf
+
+                            <input
+                                type="text"
+                                name="body"
+                                placeholder="✈行きたい場所ややりたいこと"
+                                value="{{ old('body') }}"
+                                required
+                                maxlength="255"
+                            >
+
+                            <button type="submit">＋ 追加</button>
+                        </form>
+
+                        <p class="memory-kicker">TO DO</p>
+
+                        <ul class="memory-checklist">
+                            @foreach ($tripTodos->where('isdone', false) as $todo)
+                                <li>
+                                    <form
+                                        action="{{ route('todo.done', [
+                                            'prefecture' => $prefecture->id,
+                                            'trip' => $trip->id,
+                                            'todo' => $todo->id,
+                                        ]) }}"
+                                        method="POST"
+                                    >
+                                        @csrf
+                                        @method('PATCH')
+
+                                        <button type="submit" aria-label="完了にする">
+                                            □
+                                        </button>
+                                    </form>
+
+                                    <span>{{ $todo->body }}</span>
+
+                                    <form
+                                        action="{{ route('todo.destroy', [
+                                            'prefecture' => $prefecture->id,
+                                            'trip' => $trip->id,
+                                            'todo' => $todo->id,
+                                        ]) }}"
+                                        method="POST"
+                                    >
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button type="submit" aria-label="削除する">×</button>
+                                    </form>
+                                </li>
+                            @endforeach
+                        </ul>
+
+                        <p class="memory-kicker">DONE ✓</p>
+
+                        <ul class="memory-checklist">
+                            @foreach ($tripTodos->where('isdone', true) as $todo)
+                                <li>
+                                    <form
+                                        action="{{ route('todo.done', [
+                                            'prefecture' => $prefecture->id,
+                                            'trip' => $trip->id,
+                                            'todo' => $todo->id,
+                                        ]) }}"
+                                        method="POST"
+                                    >
+                                        @csrf
+                                        @method('PATCH')
+
+                                        <button type="submit" aria-label="未完了に戻す">
+                                            ✓
+                                        </button>
+                                    </form>
+
+                                    <span>{{ $todo->body }}</span>
+
+                                    <form
+                                        action="{{ route('todo.destroy', [
+                                            'prefecture' => $prefecture->id,
+                                            'trip' => $trip->id,
+                                            'todo' => $todo->id,
+                                        ]) }}"
+                                        method="POST"
+                                    >
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button type="submit" aria-label="削除する">×</button>
+                                    </form>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </section>
+
+                    {{-- 05 市区町村マップ --}}
+                    
+                    <section
+                        class="memory-card memory-map"
+                        id="municipality-section"
+                        data-search-url="{{ route('trip.visitedPlaces.search', $trip) }}"
+                        data-store-url="{{ route('trip.visitedPlaces.store', $trip) }}"
+                        data-csrf-token="{{ csrf_token() }}"
+                        data-selected-place-ids="{{ $trip->visitedPlaces->pluck('id')->values()->toJson() }}"
+                    >
+                        <p class="memory-kicker">05 / PLACES</p>
+                        <h2>歩いた軌跡 🐾</h2>
+
+                        <div class="municipality-search">
+                            <label for="municipality-search">
+                                訪れた市区町村
+                            </label>
+
+                            <div class="municipality-search-form">
+                                <input
+                                    type="search"
+                                    id="municipality-search"
+                                    placeholder="市区町村名を検索..."
+                                    autocomplete="off"
+                                >
+
+                                <button type="button" id="municipality-search-button">
+                                    検索
+                                </button>
+                            </div>
+
+                            <p id="municipality-search-message"></p>
+
+                            <div id="municipality-search-results"
+                                class="municipality-search-results">
+                            </div>
+                        </div>
+
+                        <div class="selected-municipalities">
+                            <p>訪れた街</p>
+
+                            <div id="selected-municipalities-list">
+                                @forelse ($trip->visitedPlaces as $place)
+                                    <span class="municipality-tag">
+                                        {{ $place->name }}
+                                    </span>
+                                @empty
+                                    <p>まだ訪問先が登録されていません。</p>
+                                @endforelse
+                            </div>
+                        </div>
+
+                        @php
+                            $visitedPlacesForMap = $trip->visitedPlaces->map(function ($place) {
+                                return [
+                                    'name' => $place->name,
+                                    'latitude' => $place->latitude,
+                                    'longitude' => $place->longitude,
+                                ];
+                            })->values();
+                        @endphp
+
+                        <div
+                            id="visited-place-map-root"
+                            class="municipality-map"
+                            data-prefecture="{{ $prefecture->name }}"
+                            data-visited-places="{{ json_encode($visitedPlacesForMap, JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_TAG | JSON_HEX_AMP) }}"
+                            aria-label="訪問した市区町村の地図"
+                        ></div>
+
+                        <p class="map-caption">📍 訪れた街の記録</p>
+                    </section>
+
+
                 </div>
-            @empty
-                <p class="memory-note">旅のかけらは、ここに並びます。</p>
-            @endforelse
+            </aside>
 
-            @if ($keepsakeSlides->count() > 0)
-                <div class="slideshow-controls">
-                    <button class="album-turn" type="button" data-slide-prev aria-label="前のページ">‹</button>
+            {{-- 歩数：日記の上に横線を配置 --}}
+            @php
+                $steps = (int) ($trip->steps ?? 0);
+                $stepsPercentage = min(100, ($steps / 1000000) * 100);
+            @endphp
 
-                    <span class="album-page-label" aria-live="polite">
-                        <span data-slide-current>1</span>
-                        /
-                        <span data-slide-total>{{ $keepsakeSlides->count() }}</span>
-                    </span>
+            <section class="memory-distance" aria-label="歩いた歩数">
 
-                    <button class="album-turn" type="button" data-slide-next aria-label="次のページ">›</button>
+                <div class="distance-heading">
+                    <span class="memory-kicker">WALKED STEPS</span>
+
+                    <strong>
+                        {{ number_format($steps) }} 歩
+                    </strong>
                 </div>
-            @endif
-        </div>
-    </section>
 
-    <div class="memory-side-bottom">
-        
-
-<section class="memory-card memory-todo">
-    <p class="memory-kicker">03 / LITTLE NOTES</p>
-    <h2>ToDoリスト</h2>
-
-    {{-- ToDo追加フォーム --}}
-    <form
-        action="{{ route('todo.store', ['prefecture' => $prefecture->id, 'trip' => $trip->id]) }}"
-        method="POST"
-        class="todo-form"
-    >
-        @csrf
-
-        <input
-            type="text"
-            name="body"
-            placeholder="✈行きたい場所ややりたいこと"
-            value="{{ old('body') }}"
-            required
-            maxlength="255"
-        >
-
-        <button type="submit">＋ 追加</button>
-    </form>
-
-    {{-- 未完了のToDo --}}
-    <p class="memory-kicker">TO DO</p>
-
-    <ul class="memory-checklist">
-        @foreach ($tripTodos->where('isdone', false) as $todo)
-            <li>
-                <form
-                    action="{{ route('todo.done', [
-                        'prefecture' => $prefecture->id,
-                        'trip' => $trip->id,
-                        'todo' => $todo->id,
-                    ]) }}"
-                    method="POST"
+                <div
+                    class="distance-track"
+                    role="progressbar"
+                    aria-label="歩いた歩数"
+                    aria-valuemin="0"
+                    aria-valuemax="1000000"
+                    aria-valuenow="{{ $steps }}"
                 >
-                    @csrf
-                    @method('PATCH')
+                    <span
+                        class="distance-fill"
+                        style="width: {{ $stepsPercentage }}%"
+                    ></span>
+                </div>
 
-                    <button type="submit" aria-label="完了にする">
-                        □
-                    </button>
-                </form>
+                <div class="distance-scale" aria-hidden="true">
+                    <span>0 歩</span>
+                    <span>1,000,000 歩</span>
+                </div>
 
-                <span>{{ $todo->body }}</span>
+            </section>
 
-                <form
-                    action="{{ route('todo.destroy', [
-                        'prefecture' => $prefecture->id,
-                        'trip' => $trip->id,
-                        'todo' => $todo->id,
-                    ]) }}"
-                    method="POST"
-                >
-                    @csrf
-                    @method('DELETE')
-
-                    <button type="submit" aria-label="削除する">×</button>
-                </form>
-            </li>
-        @endforeach
-    </ul>
-
-    {{-- 完了したToDo --}}
-    <p class="memory-kicker">DONE ✓</p>
-
-    <ul class="memory-checklist">
-        @foreach ($tripTodos->where('isdone', true) as $todo)
-            <li>
-                <form
-                    action="{{ route('todo.done', [
-                        'prefecture' => $prefecture->id,
-                        'trip' => $trip->id,
-                        'todo' => $todo->id,
-                    ]) }}"
-                    method="POST"
-                >
-                    @csrf
-                    @method('PATCH')
-
-                    <button type="submit" aria-label="未完了に戻す">
-                        ✓
-                    </button>
-                </form>
-
-                <span>{{ $todo->body }}</span>
-
-                <form
-                    action="{{ route('todo.destroy', [
-                        'prefecture' => $prefecture->id,
-                        'trip' => $trip->id,
-                        'todo' => $todo->id,
-                    ]) }}"
-                    method="POST"
-                >
-                    @csrf
-                    @method('DELETE')
-
-                    <button type="submit" aria-label="削除する">×</button>
-                </form>
-            </li>
-        @endforeach
-    </ul>
-</section>
-
-
-
-        <section class="memory-card memory-map">
-            <p class="memory-kicker">05 / PLACES</p>
-            <h2>歩いた軌跡 🐾</h2>
-
-            <div class="map-art" aria-label="地図のイメージ">
-                <span class="map-pin">●</span>
-                <span class="map-label">{{ $prefecture->name }}</span>
-            </div>
-
-            <p class="map-caption">
-                📍 {{ $prefecture->name }}で過ごした時間
-            </p>
-        </section>
-    </div>
-</aside>
-@php
-    $distanceKm = min(100, max(0, (float) ($trip->distance_km ?? 0)));
-@endphp
-
-<section class="memory-distance" aria-label="歩いた距離">
-    <div class="distance-heading">
-        <span class="memory-kicker">WALKED DISTANCE</span>
-        <strong>{{ number_format($distanceKm, 1) }} km</strong>
-    </div>
-
-    <div
-        class="distance-track"
-        role="progressbar"
-        aria-label="歩いた距離"
-        aria-valuemin="0"
-        aria-valuemax="100"
-        aria-valuenow="{{ $distanceKm }}"
-    >
-        <span
-            class="distance-fill"
-            style="width: {{ $distanceKm }}%"
-        ></span>
-
-        @for ($step = 5; $step <= $distanceKm; $step += 5)
-            <span
-                class="distance-footprint"
-                style="left: {{ min($step, 96) }}%"
-                aria-hidden="true"
-            >🐾</span>
-        @endfor
-    </div>
-
-    <div class="distance-scale" aria-hidden="true">
-        <span>0 km</span>
-        <span>100 km</span>
-    </div>
-</section>
-            {{-- 日記 --}}
+            {{-- 04 日記 --}}
             <section class="memory-card memory-diary">
                 <p class="memory-kicker">04 / MY JOURNAL</p>
                 <h2>旅の日記 ✎</h2>
@@ -356,11 +445,15 @@
                     @if ($trip->diary)
                         <p>{{ $trip->diary }}</p>
                     @else
-                        <p class="memory-note">この旅の日記はまだありません。</p>
+                        <p class="memory-note">
+                            この旅の日記はまだありません。
+                        </p>
                     @endif
                 </div>
 
-                <p class="diary-sign">記憶をページに綴じて。</p>
+                <p class="diary-sign">
+                    記憶をページに綴じて。
+                </p>
             </section>
 
         </div>

@@ -3,18 +3,8 @@
 use App\Http\Controllers\PrefectureController;
 use App\Http\Controllers\ToDoController;
 use App\Http\Controllers\TripController;
+use App\Http\Controllers\VisitedPlaceController;
 use Illuminate\Support\Facades\Route;
-
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
 
 Route::get('/', function () {
     return view('welcome');
@@ -66,6 +56,14 @@ Route::delete('/trips/{trip}', [TripController::class, 'memorabiliaDestroy'])
     ->name('trip.memorabiliadelete');
 Route::delete('/trips/{trip}', [TripController::class, 'destroy'])
     ->name('trip.delete');
+
+/**
+ * 旅行の訪問市区町村
+ */
+Route::get('/trips/{trip}/visited-places/search', [VisitedPlaceController::class, 'search'])
+    ->name('trip.visitedPlaces.search');
+Route::post('/trips/{trip}/visited-places', [VisitedPlaceController::class, 'store'])
+    ->name('trip.visitedPlaces.store');
 
 /**
  * 旅行ToDoCRUD

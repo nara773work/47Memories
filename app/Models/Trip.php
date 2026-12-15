@@ -4,8 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\belongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Trip extends Model
 {
@@ -19,7 +20,12 @@ class Trip extends Model
         'diary',
     ];
 
-    public function prefecture(): belongsTo
+    protected $casts = [
+        'start_date' => 'date',
+        'end_date' => 'date',
+    ];
+
+    public function prefecture(): BelongsTo
     {
         return $this->belongsTo(Prefecture::class);
     }
@@ -39,8 +45,9 @@ class Trip extends Model
         return $this->hasMany(TripTodo::class);
     }
 
-    public function visitedPlace(): HasMany
+    public function visitedPlaces(): BelongsToMany
     {
-        return $this->hasMany(VisitedPlace::class);
+        return $this->belongsToMany(VisitedPlace::class)
+            ->withTimestamps();
     }
 }

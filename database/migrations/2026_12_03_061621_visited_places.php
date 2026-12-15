@@ -12,12 +12,15 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('visited_places', function (Blueprint $table) {
-            $table->id();
-            $table->string('place_name', 100);
-            $table->integer('latitude');
-            $table->integer('longitude');
-            $table->integer('external_place_id');
-            $table->timestamps();
+        $table->id();
+        $table->foreignId('prefecture_id')
+            ->constrained()
+            ->cascadeOnDelete();
+        $table->string('name', 100);
+        $table->decimal('latitude', 10, 7);
+        $table->decimal('longitude', 10, 7);
+        $table->integer('code');
+        $table->timestamps();
         });
     }
 
