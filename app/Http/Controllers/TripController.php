@@ -45,11 +45,11 @@ class TripController extends Controller
         $trip->load([
             'photos',
             'memorabilia',
-             'visitedPlaces',
+            'visitedPlaces',
         ]);
 
         $photos = $trip->photos()
-            ->orderBy('sort')
+            ->orderBy('sort','desc')
             ->get();
 
         $tripTodos = $trip->tripTodos()->get();

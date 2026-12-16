@@ -412,42 +412,57 @@
                 </div>
             </aside>
 
-            {{-- 歩数：日記の上に横線を配置 --}}
-            @php
-                $steps = (int) ($trip->steps ?? 0);
-                $stepsPercentage = min(100, ($steps / 1000000) * 100);
-            @endphp
+            
+{{-- 歩数：日記の上に横線を配置 --}}
+@php
+    $steps = (int) ($trip->steps ?? 0);
 
-            <section class="memory-distance" aria-label="歩いた歩数">
+    // 50,000歩を100%とする
+    $stepsPercentage = min(100, ($steps / 50000) * 100);
 
-                <div class="distance-heading">
-                    <span class="memory-kicker">WALKED STEPS</span>
+    // 1,000歩につき足跡を1つ表示
+    $pawCount = $steps > 0
+        ? (int) ceil(min($steps, 50000) / 1000)
+        : 0;
+@endphp
 
-                    <strong>
-                        {{ number_format($steps) }} 歩
-                    </strong>
-                </div>
+<section class="memory-distance" aria-label="歩いた歩数">
 
-                <div
-                    class="distance-track"
-                    role="progressbar"
-                    aria-label="歩いた歩数"
-                    aria-valuemin="0"
-                    aria-valuemax="1000000"
-                    aria-valuenow="{{ $steps }}"
-                >
-                    <span
-                        class="distance-fill"
-                        style="width: {{ $stepsPercentage }}%"
-                    ></span>
-                </div>
+    <div class="distance-heading">
+        <span class="memory-kicker">WALKED STEPS</span>
+        <strong>{{ number_format($steps) }} 歩</strong>
+    </div>
 
-                <div class="distance-scale" aria-hidden="true">
-                    <span>0 歩</span>
-                    <span>1,000,000 歩</span>
-                </div>
+    <div class="distance-journey">
+        <div class="distance-track"
+            role="progressbar"
+            aria-label="歩いた歩数"
+            aria-valuemin="0"
+            aria-valuemax="50000"
+            aria-valuenow="{{ min($steps, 50000) }}"
+        >
+            <span
+                class="distance-fill"
+                style="width: {{ $stepsPercentage }}%"
+            ></span>
 
-            </section>
+            @for ($i = 0; $i < $pawCount; $i++)
+                <span
+                    class="distance-footprint {{ $i % 2 === 0 ? 'paw-top' : 'paw-bottom' }}"
+                    style="left: {{ ($i + 1) / $pawCount * $stepsPercentage }}%"
+                    aria-hidden="true"
+                >🐾</span>
+            @endfor
+        </div>
+
+        <div class="distance-scale" aria-hidden="true">
+            <span>0 歩</span>
+            <span>50,000 歩</span>
+        </div>
+    </div>
+
+</section>
+
 
             {{-- 04 日記 --}}
             <section class="memory-card memory-diary">

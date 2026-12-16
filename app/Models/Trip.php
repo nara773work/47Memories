@@ -16,6 +16,7 @@ class Trip extends Model
         'prefecture_id',
         'start_date',
         'end_date',
+        'steps',
         'title',
         'diary',
     ];

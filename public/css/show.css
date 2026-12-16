@@ -573,7 +573,8 @@ a.album-turn:hover {
 }
 
 .ticket-image {
-  aspect-ratio: 1.35;
+  aspect-ratio: 1.5;
+  width: calc(100%);
   padding: 5px;
   border: 1px solid #e8ddc9;
   background: #fff;

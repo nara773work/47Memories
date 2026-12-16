@@ -123,7 +123,7 @@
                                             type="number"
                                             name="photo_updates[{{ $photo->id }}][sort]"
                                             value="{{ old('photo_updates.'.$photo->id.'.sort', $photo->sort) }}"
-                                            min="1"
+                                            min="0"
                                             required
                                         >
                                     </label>
@@ -226,6 +226,45 @@
                     </div>
                 </div>
 
+                {{-- 登録済みの旅のかけら --}}
+                    @if ($trip->memorabilia->isNotEmpty())
+                        <div class="edit-photo-list">
+                            @foreach ($trip->memorabilia->sortBy('sort') as $item)
+                                <article class="edit-photo-card">
+                                    <img
+                                        class="edit-photo-image"
+                                        src="{{ asset('storage/' . $item->path) }}"
+                                        alt="{{ $item->caption ?: '旅のかけら' }}"
+                                    >
+
+                                    <div class="edit-photo-fields">
+                                        <label class="field">
+                                            <span>表示順</span>
+                                            <input
+                                                type="number"
+                                                name="memorabilia_updates[{{ $item->id }}][sort]"
+                                                value="{{ old('memorabilia_updates.'.$item->id.'.sort', $item->sort) }}"
+                                                min="0"
+                                                required
+                                            >
+                                        </label>
+
+                                        <label class="field">
+                                            <span>キャプション</span>
+                                            <input
+                                                type="text"
+                                                name="memorabilia_updates[{{ $item->id }}][caption]"
+                                                value="{{ old('memorabilia_updates.'.$item->id.'.caption', $item->caption) }}"
+                                                maxlength="255"
+                                            >
+                                        </label>
+                                    </div>
+                                </article>
+                            @endforeach
+                        </div>
+                    @else
+                        <p class="edit-empty-note">まだ旅のかけらはありません。</p>
+                    @endif
                 <label class="field field-wide">
                     <span>チケット類の画像</span>
                     <input
