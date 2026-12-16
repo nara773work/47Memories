@@ -49,7 +49,7 @@
 
                 <div class="form-fields">
                     <label class="field field-wide">
-                        <span>旅行タイトル <b>必須</b></span>
+                        <span>旅行タイトル <b>*</b></span>
                         <input
                             type="text"
                             name="title"
@@ -64,7 +64,7 @@
 
                     <div class="field-date-row">
                         <label class="field">
-                            <span>旅行開始日 <b>必須</b></span>
+                            <span>旅行開始日 <b>*</b></span>
                             <input
                                 type="date"
                                 name="start_date"
@@ -77,12 +77,11 @@
                         </label>
 
                         <label class="field">
-                            <span>旅行終了日 <b>必須</b></span>
+                            <span>旅行終了日</span>
                             <input
                                 type="date"
                                 name="end_date"
                                 value="{{ old('end_date') }}"
-                                required
                             >
                             @error('end_date')
                                 <small class="field-error">{{ $message }}</small>

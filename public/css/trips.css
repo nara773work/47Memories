@@ -1437,3 +1437,27 @@ a.album-turn:hover {
     animation: none;
   }
 }
+
+
+.trip-card {
+    position: relative;
+}
+
+.trip-delete-button {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 6px 14px;
+    border: 1px solid #d3d1cc;
+    border-radius: 4px;
+    background: #fffaf1;
+    color: #514438;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.trip-delete-button:hover {
+    background: #514438;
+    color: #fffaf1;
+}

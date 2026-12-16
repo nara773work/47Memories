@@ -30,25 +30,57 @@
 
     <section class="trip-grid" aria-label="旅行記録一覧">
       @forelse($trips as $trip)
+        
         <article class="trip-card">
-          <a class="trip-card-link" href="{{ route('trip.show',['prefecture' => $prefecture->id,'trip' => $trip->id]) }}">
-            <div class="trip-card-image">
-              @if($trip->photos->isNotEmpty())
-                <img src="{{ asset('storage/' . $trip->photos->first()->path) }}" alt="{{ $trip->title }}" loading="lazy">
-              @else
-                <span class="image-placeholder" aria-hidden="true">47</span>
-              @endif
-              <span class="card-region">{{ $trip->prefecture->name ?? $prefecture->name ?? '' }}</span>
-            </div>
-            <div class="trip-card-body">
-              <div class="card-meta">
-                <span>{{ optional($trip->start_date)->format('Y.m.d') ?? $trip->start_date }}</span>
-                @isset($trip->end_date)<span>— {{ optional($trip->end_date)->format('Y.m.d') ?? $trip->end_date }}</span>@endisset
-              </div>
-              <h2>{{ $trip->title }}</h2>
-            </div>
-          </a>
+            <a class="trip-card-link"
+              href="{{ route('trip.show', [
+                  'prefecture' => $prefecture->id,
+                  'trip' => $trip->id
+              ]) }}">
+
+                <div class="trip-card-image">
+                    @if($trip->photos->isNotEmpty())
+                        <img src="{{ asset('storage/' . $trip->photos->first()->path) }}"
+                            alt="{{ $trip->title }}"
+                            loading="lazy">
+                    @else
+                        <span class="image-placeholder" aria-hidden="true">47</span>
+                    @endif
+
+                    <span class="card-region">
+                        {{ $trip->prefecture->name ?? $prefecture->name ?? '' }}
+                    </span>
+                </div>
+
+                <div class="trip-card-body">
+                    <div class="card-meta">
+                        <span>{{ optional($trip->start_date)->format('Y.m.d') ?? $trip->start_date }}</span>
+                        @isset($trip->end_date)
+                            <span>— {{ optional($trip->end_date)->format('Y.m.d') ?? $trip->end_date }}</span>
+                        @endisset
+                    </div>
+
+                    <h2>{{ $trip->title }}</h2>
+                </div>
+            </a>
+
+            {{-- 旅行削除ボタン --}}
+            <form action="{{ route('trip.delete', [
+                'prefecture' => $prefecture->id,
+                'trip' => $trip->id
+            ]) }}"
+            method="POST"
+            onsubmit="return confirm('この旅行記録を削除しますか？');">
+
+                @csrf
+                @method('DELETE')
+
+                <button type="submit" class="trip-delete-button">
+                    削除
+                </button>
+            </form>
         </article>
+
       @empty
         <div class="empty-panel">
           <span class="empty-mark">47</span>
