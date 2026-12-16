@@ -27,7 +27,7 @@ class TripControllerTest extends TestCase
             'title' => '新しい旅行',
         ]);
 
-        $this->get(route('trips.index', $prefecture))
+        $this->get(route('trip.index', $prefecture))
             ->assertOk()
             ->assertSeeInOrder([
                 $newerTrip->title,
@@ -41,7 +41,7 @@ class TripControllerTest extends TestCase
 
         $prefecture = Prefecture::create(['name' => '大阪府']);
 
-        $this->post(route('trips.store', $prefecture), [
+        $this->post(route('trip.store', $prefecture), [
             'start_date' => '2025-10-01',
             'end_date' => '2025-10-03',
             'title' => '大阪旅行',
@@ -95,7 +95,7 @@ class TripControllerTest extends TestCase
             'sort' => 0,
         ]);
 
-        $this->put(route('trips.update', $trip), [
+        $this->put(route('trip.update', $trip), [
             'start_date' => '2025-10-02',
             'title' => '変更後',
             'photos' => [
@@ -150,12 +150,12 @@ class TripControllerTest extends TestCase
             'sort' => 0,
         ]);
 
-        $this->delete(route('trips.destroy', $trip))
-            ->assertRedirect(route('trips.index', $prefecture));
+        $this->delete(route('trip.delete', $trip))
+            ->assertRedirect(route('trip.index', $prefecture));
 
         $this->assertDatabaseMissing('trips', ['id' => $trip->id]);
         $this->assertDatabaseMissing('photos', ['trip_id' => $trip->id]);
-        $this->assertDatabaseMissing('memorabilia', ['trip_id' => $trip->id]);
+        $this->assertDatabaseMissing('memorabilias', ['trip_id' => $trip->id]);
 
         Storage::disk('public')->assertMissing('trips/1/photos/photo.jpg');
         Storage::disk('public')->assertMissing('trips/1/memorabilia/ticket.jpg');
