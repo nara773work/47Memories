@@ -52,7 +52,7 @@ Route::patch('/trips/{trip}/photos/{photo}/caption', [TripController::class, 'ph
     ->name('trip.photo.caption');
 Route::delete('/trips/{trip}/{photo}', [TripController::class, 'photoDestroy'])
     ->name('trip.photodelete');
-Route::delete('/trips/{trip}/memorabilia/{memorabilia}',[TripController::class, 'memorabiliaDestroy'])
+Route::delete('/trips/{trip}/memorabilia/{memorabilia}', [TripController::class, 'memorabiliaDestroy'])
     ->name('trip.memorabiliadelete');
 Route::delete('/trips/{trip}', [TripController::class, 'destroy'])
     ->name('trip.delete');

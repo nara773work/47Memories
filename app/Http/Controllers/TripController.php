@@ -202,7 +202,7 @@ class TripController extends Controller
      */
     public function memorabiliaDestroy(Trip $trip, Memorabilia $memorabilia)
     {
-        
+
         Storage::disk('public')->delete($memorabilia->path);
         $memorabilia->delete();
 
