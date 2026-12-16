@@ -40,9 +40,9 @@ class VisitedPlaceSeeder extends Seeder
             )->first();
 
             // DBに存在しない都道府県はスキップ
-            if (!$prefecture) {
+            if (! $prefecture) {
                 $this->command->warn(
-                    $prefectureData['pref'] . ' はDBに存在しません。'
+                    $prefectureData['pref'].' はDBに存在しません。'
                 );
 
                 continue;
@@ -55,8 +55,8 @@ class VisitedPlaceSeeder extends Seeder
                 $name = $city['city'];
 
                 // 政令指定都市などの区名があれば追加
-                if (!empty($city['ward'])) {
-                    $name .= ' ' . $city['ward'];
+                if (! empty($city['ward'])) {
+                    $name .= ' '.$city['ward'];
                 }
 
                 // 緯度・経度
@@ -64,11 +64,11 @@ class VisitedPlaceSeeder extends Seeder
 
                 // 座標がないデータはスキップ
                 if (
-                    !is_array($point) ||
-                    !isset($point[0], $point[1])
+                    ! is_array($point) ||
+                    ! isset($point[0], $point[1])
                 ) {
                     $this->command->warn(
-                        $name . ' は座標がないためスキップしました。'
+                        $name.' は座標がないためスキップしました。'
                     );
 
                     continue;
@@ -87,7 +87,7 @@ class VisitedPlaceSeeder extends Seeder
         }
 
         // データを登録・更新
-        if (!empty($municipalities)) {
+        if (! empty($municipalities)) {
             DB::table('visited_places')->upsert(
                 $municipalities,
                 ['prefecture_id', 'name'],
@@ -96,7 +96,7 @@ class VisitedPlaceSeeder extends Seeder
         }
 
         $this->command->info(
-            count($municipalities) . '件の市区町村データを登録しました。'
+            count($municipalities).'件の市区町村データを登録しました。'
         );
     }
 }

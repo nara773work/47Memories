@@ -38,7 +38,7 @@ class FetchMunicipalities extends Command
         $cities = $shizuoka['cities'] ?? [];
 
         // 件数を表示
-        $this->info('静岡県の市区町村データ：' . count($cities) . '件');
+        $this->info('静岡県の市区町村データ：'.count($cities).'件');
 
         // 市区町村名を表示
         foreach ($cities as $city) {
@@ -46,7 +46,7 @@ class FetchMunicipalities extends Command
             dd($city);
 
             if (isset($city['ward'])) {
-                $name .= ' ' . $city['ward'];
+                $name .= ' '.$city['ward'];
             }
 
             $this->line($name);

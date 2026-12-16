@@ -50,9 +50,9 @@ Route::put('/trips/{trip}', [TripController::class, 'update'])
     ->name('trip.update');
 Route::patch('/trips/{trip}/photos/{photo}/caption', [TripController::class, 'photoCaptionUpdate'])
     ->name('trip.photo.caption');
-Route::delete('/trips/{trip}', [TripController::class, 'photoDestroy'])
+Route::delete('/trips/{trip}/{photo}', [TripController::class, 'photoDestroy'])
     ->name('trip.photodelete');
-Route::delete('/trips/{trip}', [TripController::class, 'memorabiliaDestroy'])
+Route::delete('/trips/{trip}/memorabilia/{memorabilia}',[TripController::class, 'memorabiliaDestroy'])
     ->name('trip.memorabiliadelete');
 Route::delete('/trips/{trip}', [TripController::class, 'destroy'])
     ->name('trip.delete');

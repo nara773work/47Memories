@@ -20,37 +20,35 @@ class TripRequest extends FormRequest
      *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
+    public function rules(): array
+    {
+        return [
+            // 旅行の情報
+            'start_date' => ['required', 'date'],
+            'end_date' => ['nullable', 'date', 'after_or_equal:start_date'],
+            'title' => ['required', 'string', 'max:50'],
+            'diary' => ['nullable', 'string', 'max:200'],
 
-public function rules(): array
-{
-    return [
-        // 旅行の情報
-        'start_date' => ['required', 'date'],
-        'end_date' => ['nullable', 'date', 'after_or_equal:start_date'],
-        'title' => ['required', 'string', 'max:50'],
-        'diary' => ['nullable', 'string', 'max:200'],
+            // 歩数
+            'steps' => ['nullable', 'integer', 'min:0'],
 
-        // 歩数
-        'steps' => ['nullable', 'integer', 'min:0'],
+            // 写真：最大80枚、1枚3MBまで
+            'photos' => ['nullable', 'array', 'max:80'],
+            'photos.*.file' => ['required', 'image', 'max:3072'],
+            'photos.*.caption' => ['required', 'string', 'max:20'],
 
-        // 写真：最大80枚、1枚3MBまで
-        'photos' => ['nullable', 'array', 'max:80'],
-        'photos.*.file' => ['required', 'image', 'max:3072'],
-        'photos.*.caption' => ['required', 'string', 'max:20'],
+            // 写真の並び順
+            'photos.*.sort' => ['nullable', 'integer', 'min:0'],
 
-        // 写真の並び順
-        'photos.*.sort' => ['nullable', 'integer', 'min:0'],
+            // チケット・パンフレット
+            'memorabilia' => ['nullable', 'array'],
+            'memorabilia.*.file' => ['required', 'image', 'max:5120'],
+            'memorabilia.*.caption' => ['required', 'string', 'max:50'],
 
-        // チケット・パンフレット
-        'memorabilia' => ['nullable', 'array'],
-        'memorabilia.*.file' => ['required', 'image', 'max:5120'],
-        'memorabilia.*.caption' => ['required', 'string', 'max:50'],
-
-        // チケットの並び順
-        'memorabilia.*.sort' => ['nullable', 'integer', 'min:0'],
-    ];
-}
-
+            // チケットの並び順
+            'memorabilia.*.sort' => ['nullable', 'integer', 'min:0'],
+        ];
+    }
 
     public function messages(): array
     {

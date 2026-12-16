@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Prefecture;
 use App\Models\PrefectureWish;
-use App\Models\Photo;
 use Illuminate\Http\Request;
 
 class PrefectureController extends Controller
@@ -14,14 +13,14 @@ class PrefectureController extends Controller
      */
     public function index()
     {
-            $prefectures = Prefecture::withCount('trips')
-        ->with([
-            'trips.photos' => function ($query) {
-                $query->where('index', '1')
-                    ->orderBy('sort');
-            },
-        ])
-        ->get();
+        $prefectures = Prefecture::withCount('trips')
+            ->with([
+                'trips.photos' => function ($query) {
+                    $query->where('index', '1')
+                        ->orderBy('sort');
+                },
+            ])
+            ->get();
 
         return view('prefectures.index', compact('prefectures'));
     }

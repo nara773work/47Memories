@@ -65,100 +65,122 @@
 
             {{-- 01 写真アルバム --}}
             
-{{-- 01 写真アルバム --}}
-<section class="memory-card memory-album" data-photo-album>
-    <p class="memory-kicker">01 / ALBUM</p>
+            <section class="memory-card memory-album" data-photo-album>
+                <p class="memory-kicker">01 / ALBUM</p>
 
-    <div class="memory-section-heading">
-        <h2>旅のアルバム</h2>
+                <div class="memory-section-heading">
+                    <h2>旅のアルバム</h2>
 
-        <span class="memory-count">
-            {{ $photos->count() }} PHOTOS
-        </span>
-    </div>
+                    <span class="memory-count">
+                        {{ $photos->count() }} PHOTOS
+                    </span>
+                </div>
 
-    {{-- 写真カテゴリー --}}
-    <div class="album-index" aria-label="写真カテゴリー">
-        <button
-            type="button"
-            class="index-tab index-tab-all is-active"
-            data-album-category=""
-            aria-pressed="true"
-        >
-            ALL
-        </button>
+                {{-- 写真カテゴリー --}}
+                <div class="album-index" aria-label="写真カテゴリー">
+                    <button
+                        type="button"
+                        class="index-tab index-tab-all is-active"
+                        data-album-category=""
+                        aria-pressed="true"
+                    >
+                        ALL
+                    </button>
 
-        @foreach ($photoCategories as $category)
-            <button
-                type="button"
-                class="index-tab"
-                data-album-category="{{ $category->id }}"
-                aria-pressed="false"
-            >
-                {{ $category->name }}
-            </button>
-        @endforeach
-    </div>
-
-    <div class="album-book">
-        <div class="album-paper">
-            <div class="photo-slideshow">
-
-                {{-- 写真一覧 --}}
-                <div class="album-spread" data-album-spread>
-                    @foreach ($photos as $photo)
-                        <figure
-                            class="slideshow-slide"
-                            data-album-photo
-                            data-photo-category-id="{{ $photo->photo_category_id ?? '' }}"
+                    @foreach ($photoCategories as $category)
+                        <button
+                            type="button"
+                            class="index-tab"
+                            data-album-category="{{ $category->id }}"
+                            aria-pressed="false"
                         >
-                            <div class="slideshow-photo">
-                                <img
-                                    src="{{ asset('storage/' . $photo->path) }}"
-                                    alt="{{ $photo->caption ?: '旅行の写真' }}"
-                                    loading="{{ $loop->first ? 'eager' : 'lazy' }}"
-                                >
-                            </div>
-
-                            <figcaption class="slideshow-caption">
-                                {{ $photo->caption ?: '旅の写真' }}
-                            </figcaption>
-                        </figure>
+                            {{ $category->name }}
+                        </button>
                     @endforeach
                 </div>
 
-                {{-- 写真がない場合 --}}
-                <p class="album-empty" data-album-empty hidden>
-                    写真を添えると、旅のページができあがります。
-                </p>
+                <div class="album-book">
+                    <div class="album-paper">
+                        <div class="photo-slideshow">
 
-                {{-- ページ送り --}}
-                <div class="slideshow-controls" data-album-controls>
-                    <button
-                        class="album-turn"
-                        type="button"
-                        data-album-prev
-                        aria-label="前のページ"
-                    >‹</button>
+                            {{-- 写真一覧 --}}
+                        <div class="album-spread" data-album-spread>
+                            @foreach ($photos as $photo)
+                                <figure
+                                    class="slideshow-slide"
+                                    data-album-photo
+                                    data-photo-category-id="{{ $photo->photo_category_id ?? '' }}"
+                                >
+                                    <div class="slideshow-photo">
+                                        <img
+                                            src="{{ asset('storage/' . $photo->path) }}"
+                                            alt="{{ $photo->caption ?: '旅行の写真' }}"
+                                            loading="{{ $loop->first ? 'eager' : 'lazy' }}"
+                                        >
 
-                    <span class="album-page-label" aria-live="polite">
-                        <span data-album-current>1</span>
-                        /
-                        <span data-album-total>1</span>
-                    </span>
+                                        {{-- 写真削除フォーム --}}
+                                        <form
+                                            action="{{ route('trip.photodelete', [
+                                                'trip' => $trip->id,
+                                                'photo' => $photo->id,
+                                            ]) }}"
+                                            method="POST"
+                                            class="photo-delete-form"
+                                            onsubmit="return confirm('この写真を削除しますか？');"
+                                        >
+                                            @csrf
+                                            @method('DELETE')
 
-                    <button
-                        class="album-turn"
-                        type="button"
-                        data-album-next
-                        aria-label="次のページ"
-                    >›</button>
+                                            <button
+                                                type="submit"
+                                                class="photo-delete-button"
+                                                aria-label="写真を削除"
+                                            >
+                                                ×
+                                            </button>
+                                        </form>
+                                    </div>
+
+                                    <figcaption class="slideshow-caption">
+                                        {{ $photo->caption ?: '旅の写真' }}
+                                    </figcaption>
+                                </figure>
+                            @endforeach
+                        </div>
+                            
+
+                            {{-- 写真がない場合 --}}
+                            <p class="album-empty" data-album-empty hidden>
+                                写真を添えると、旅のページができあがります。
+                            </p>
+
+                            {{-- ページ送り --}}
+                            <div class="slideshow-controls" data-album-controls>
+                                <button
+                                    class="album-turn"
+                                    type="button"
+                                    data-album-prev
+                                    aria-label="前のページ"
+                                >‹</button>
+
+                                <span class="album-page-label" aria-live="polite">
+                                    <span data-album-current>1</span>
+                                    /
+                                    <span data-album-total>1</span>
+                                </span>
+
+                                <button
+                                    class="album-turn"
+                                    type="button"
+                                    data-album-next
+                                    aria-label="次のページ"
+                                >›</button>
+                            </div>
+
+                        </div>
+                    </div>
                 </div>
-
-            </div>
-        </div>
-    </div>
-</section>
+            </section>
 
 
             {{-- 右側 --}}
@@ -186,6 +208,28 @@
                                                     alt="{{ $item->caption ?: '旅のチケット' }}"
                                                     loading="{{ $loop->parent->first ? 'eager' : 'lazy' }}"
                                                 >
+
+                                                {{-- チケット削除フォーム --}}
+                                                <form
+                                                    action="{{ route('trip.memorabiliadelete', [
+                                                        'trip' => $trip->id,
+                                                        'memorabilia' => $item->id,
+                                                    ]) }}"
+                                                    method="POST"
+                                                    class="ticket-delete-form"
+                                                    onsubmit="return confirm('このチケットを削除しますか？');"
+                                                >
+                                                    @csrf
+                                                    @method('DELETE')
+
+                                                    <button
+                                                        type="submit"
+                                                        class="ticket-delete-button"
+                                                        aria-label="チケットを削除"
+                                                    >
+                                                        ×
+                                                    </button>
+                                                </form>
                                             </div>
 
                                             <figcaption>

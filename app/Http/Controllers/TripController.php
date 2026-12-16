@@ -49,7 +49,7 @@ class TripController extends Controller
         ]);
 
         $photos = $trip->photos()
-            ->orderBy('sort','desc')
+            ->orderBy('sort', 'desc')
             ->get();
 
         $tripTodos = $trip->tripTodos()->get();
@@ -112,7 +112,7 @@ class TripController extends Controller
         $photoCategories = PhotoCategory::orderBy('id')->get();
         $visitedPlace = VisitedPlace::orderBy('id')->get();
 
-        return view('trips.edit', compact('trip', 'photoCategories','visitedPlace'));
+        return view('trips.edit', compact('trip', 'photoCategories', 'visitedPlace'));
     }
 
     /**
@@ -120,50 +120,48 @@ class TripController extends Controller
      *
      * 写真やチケットの保存処理をActionに分離
      */
-    
-public function update(
-    TripRequest $request,
-    Trip $trip,
-    SaveTripMediaAction $action
-) {
-    $data = $request->validated();
+    public function update(
+        TripRequest $request,
+        Trip $trip,
+        SaveTripMediaAction $action
+    ) {
+        $data = $request->validated();
 
-    $photos = $data['photos'] ?? [];
-    $memorabilia = $data['memorabilia'] ?? [];
-    $photoUpdates = $request->input('photo_updates', []);
+        $photos = $data['photos'] ?? [];
+        $memorabilia = $data['memorabilia'] ?? [];
+        $photoUpdates = $request->input('photo_updates', []);
 
-    unset(
-        $data['photos'],
-        $data['memorabilia'],
-        $data['photo_updates']
-    );
+        unset(
+            $data['photos'],
+            $data['memorabilia'],
+            $data['photo_updates']
+        );
 
-    $trip->update($data);
+        $trip->update($data);
 
-    // 既存写真の代表写真設定を更新
-    foreach ($photoUpdates as $photoId => $photoData) {
-        $photo = $trip->photos()->find($photoId);
+        // 既存写真の代表写真設定を更新
+        foreach ($photoUpdates as $photoId => $photoData) {
+            $photo = $trip->photos()->find($photoId);
 
-        if ($photo) {
-        $photo->update([
-            'index' => filter_var(
-                $photoData['index'] ?? false,
-                FILTER_VALIDATE_BOOLEAN
-            ) ? '1' : '0',
-        ]);
+            if ($photo) {
+                $photo->update([
+                    'index' => filter_var(
+                        $photoData['index'] ?? false,
+                        FILTER_VALIDATE_BOOLEAN
+                    ) ? '1' : '0',
+                ]);
+            }
+        }
+
+        $action($trip, $photos, $memorabilia);
+
+        return redirect()
+            ->route('trip.show', [
+                'prefecture' => $trip->prefecture_id,
+                'trip' => $trip->id,
+            ])
+            ->with('message', '旅行記録を更新しました📚');
     }
-    }
-
-    $action($trip, $photos, $memorabilia);
-
-    return redirect()
-        ->route('trip.show', [
-            'prefecture' => $trip->prefecture_id,
-            'trip' => $trip->id,
-        ])
-        ->with('message', '旅行記録を更新しました📚');
-}
-
 
     /**
      * キャプションの保存処理
@@ -192,8 +190,10 @@ public function update(
         Storage::disk('public')->delete($photo->path);
         $photo->delete();
 
-        return redirect()
-            ->route('trip.show', $trip)
+        return redirect()->route('trip.show', [
+            'prefecture' => $trip->prefecture_id,
+            'trip' => $trip->id,
+        ])
             ->with('message', '写真を削除しました📷');
     }
 
@@ -202,11 +202,14 @@ public function update(
      */
     public function memorabiliaDestroy(Trip $trip, Memorabilia $memorabilia)
     {
+        
         Storage::disk('public')->delete($memorabilia->path);
         $memorabilia->delete();
 
-        return redirect()
-            ->route('trip.show', $trip)
+        return redirect()->route('trip.show', [
+            'prefecture' => $trip->prefecture_id,
+            'trip' => $trip->id,
+        ])
             ->with('message', 'チケット類を削除しました🎫');
     }
 
