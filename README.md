@@ -21,22 +21,22 @@
 # デモ・スクリーンショット
 ### スクリーンショット
 - 都道府県一覧画面（旅行記録がある都道府県は緑色に塗られます。多いほど色は濃くなります。）
-!['都道府県一覧画面'](/docs/prefectureindex.png)
+!['都道府県一覧画面'](/docs/screenshot/prefectureindex.png)
 
 - 都道府県ごとのWishリストCRUD画面（旅行記録とは別に独立して作成できます。）
-!['都道府県ごとのWishリスト'](/docs/prefecturewish.png)
+!['都道府県ごとのWishリスト'](/docs/screenshot/prefecturewish.png)
 
 - 旅行一覧画面（任意の都道府県を押すとその都道府県ごとの旅行一覧画面へ推移します。）
-!['旅行一覧画面'](/docs/tripindex.png)
+!['旅行一覧画面'](/docs/screenshot/tripindex.png)
 
 - 旅行新規作成画面（新規作成ボタンを押すとこの画面に推移します。）
-!['旅行新規作成画面'](/docs/tripcreate.png)
+!['旅行新規作成画面'](/docs/screenshot/tripcreate.png)
 
 - 旅行詳細画面（任意の旅行記録を押すと、詳細画面へ推移します。）
-!['旅行詳細画面'](/docs/tripshow.png)
+!['旅行詳細画面'](/docs/screenshot/tripshow.png)
 
 - 旅行編集画面（編集ボタンを押すとこの画面へ推移します。）
-!['旅行編集画面'](/docs/tripedit.png)
+!['旅行編集画面'](/docs/screenshot/tripedit.png)
 
 ### デモ動画
 ※issue管理で確認できます
