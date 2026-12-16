@@ -2,56 +2,126 @@
 /* ========================================
    Wish ToDo
 ======================================== */
-
+.wish-hero {
+    margin: 10px 40px 5px;
+}
+.memory-card {
+    margin: 5px 20px 5px;
+}
 .wish-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 24px;
+    margin-left: 20px;
 }
 
 .todo-completed {
     margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid rgb(211 209 204 / 55%);
+}
+
+.memory-todo {
+    width: 400px;
 }
 
 .todo-completed .memory-kicker {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    color: #9b9388;
+}
+
+/* リスト */
+.memory-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    margin: 14px 0 0;
+    list-style: none;
 }
 
 .memory-checklist li {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid rgb(211 209 204 / 45%);
+    border-radius: 10px;
+    background: rgb(255 250 241 / 65%);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.memory-checklist li:hover {
+    background: #fffaf1;
+    border-color: #d3c5a7;
 }
 
 .memory-checklist li > span {
     flex: 1;
+    min-width: 0;
     overflow-wrap: anywhere;
+    color: #514438;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* 完了・未完了ボタン */
+.todo-check {
+    display: grid;
+    place-items: center;
+    flex: 0 0 25px;
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    border: 1px solid #c9bda8;
+    border-radius: 50%;
+    background: transparent;
+    color: #8d806b;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.todo-check:hover {
+    background: #f2e4b5;
+    border-color: #c7b17e;
+}
+
+/* 編集・削除 */
+.todo-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
 }
 
 .todo-check,
 .todo-delete {
     border: none;
-    background: transparent;
     cursor: pointer;
     font: inherit;
 }
 
-.todo-check {
-    font-size: 18px;
-}
-
-.todo-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
 .todo-edit summary {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: #f2eee6;
+    color: #817463;
     cursor: pointer;
     list-style: none;
+    font-size: 13px;
+    transition: background 0.2s ease;
+}
+
+.todo-edit summary:hover {
+    background: #f2e4b5;
 }
 
 .todo-edit summary::-webkit-details-marker {
@@ -67,21 +137,63 @@
 .todo-edit-form input {
     min-width: 0;
     width: 180px;
+    padding: 7px 10px;
+    border: 1px solid #d3d1cc;
+    border-radius: 7px;
+    background: #fffaf1;
+    color: #514438;
+    font: inherit;
+    font-size: 12px;
 }
 
 .todo-edit-form button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 7px;
+    background: #f2e4b5;
+    color: #514438;
     cursor: pointer;
+    font-size: 12px;
 }
 
 .todo-delete {
-    font-size: 22px;
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    padding: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #b4a69a;
+    font-size: 19px;
+    transition: all 0.2s ease;
+}
+
+.todo-delete:hover {
+    background: #f7e9e4;
+    color: #b96d60;
+}
+
+/* 完了済み */
+.memory-checklist li.is-done {
+    background: rgb(242 238 230 / 55%);
+    border-color: transparent;
 }
 
 .memory-checklist li.is-done > span {
+    color: #a49b90;
     text-decoration: line-through;
-    opacity: 0.55;
+    text-decoration-color: #c4b8a8;
+    opacity: 0.8;
 }
 
+.memory-checklist li.is-done .todo-check {
+    background: #e8dfc9;
+    border-color: #e8dfc9;
+    color: #82745d;
+}
+
+/* バリデーション */
 .error-message {
     color: #c65b50;
     font-size: 13px;

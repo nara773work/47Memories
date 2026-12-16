@@ -19,17 +19,17 @@ class VisitedPlaceController extends Controller
             'prefecture_id',
             $trip->prefecture_id
         )
-        ->when($keyword, function ($query) use ($keyword) {
-            $query->where('name', 'like', '%' . $keyword . '%');
-        })
-        ->orderBy('name')
-        ->limit(20)
-        ->get([
-            'id',
-            'name',
-            'latitude',
-            'longitude',
-        ]);
+            ->when($keyword, function ($query) use ($keyword) {
+                $query->where('name', 'like', '%'.$keyword.'%');
+            })
+            ->orderBy('name')
+            ->limit(20)
+            ->get([
+                'id',
+                'name',
+                'latitude',
+                'longitude',
+            ]);
 
         return response()->json($places);
     }

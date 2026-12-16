@@ -53,7 +53,7 @@
 
                 <div class="form-fields">
                     <label class="field field-wide">
-                        <span>旅行タイトル <b>必須</b></span>
+                        <span>旅行タイトル <b>*</b></span>
                         <input
                             type="text"
                             name="title"
@@ -68,7 +68,7 @@
 
                     <div class="field-date-row">
                         <label class="field">
-                            <span>旅行開始日 <b>必須</b></span>
+                            <span>旅行開始日 <b>*</b></span>
                             <input
                                 type="date"
                                 name="start_date"
@@ -81,12 +81,11 @@
                         </label>
 
                         <label class="field">
-                            <span>旅行終了日 <b>必須</b></span>
+                            <span>旅行終了日</span>
                             <input
                                 type="date"
                                 name="end_date"
                                 value="{{ old('end_date', optional($trip->end_date)->format('Y-m-d')) }}"
-                                required
                             >
                             @error('end_date')
                                 <small class="field-error">{{ $message }}</small>
@@ -118,12 +117,12 @@
 
                                 <div class="edit-photo-fields">
                                     <label class="field">
-                                        <span>表示順</span>
+                                        <span>表示順</span><p>※昇順に並びます</p>
                                         <input
                                             type="number"
                                             name="photo_updates[{{ $photo->id }}][sort]"
                                             value="{{ old('photo_updates.'.$photo->id.'.sort', $photo->sort) }}"
-                                            min="1"
+                                            min="0"
                                             required
                                         >
                                     </label>
@@ -162,7 +161,7 @@
                                             value="1"
                                             @checked(old('photo_updates.'.$photo->id.'.index', $photo->index))
                                         >
-                                        代表写真にする
+                                        代表写真にする。1旅行につき2枚まで選択できます。
                                     </label>
                                 </div>
                             </article>
@@ -226,6 +225,44 @@
                     </div>
                 </div>
 
+                    @if ($trip->memorabilia->isNotEmpty())
+                        <div class="edit-photo-list">
+                            @foreach ($trip->memorabilia->sortBy('sort') as $item)
+                                <article class="edit-photo-card">
+                                    <img
+                                        class="edit-photo-image"
+                                        src="{{ asset('storage/' . $item->path) }}"
+                                        alt="{{ $item->caption ?: '旅のかけら' }}"
+                                    >
+
+                                    <div class="edit-photo-fields">
+                                        <label class="field">
+                                            <span>表示順</span>
+                                            <input
+                                                type="number"
+                                                name="memorabilia_updates[{{ $item->id }}][sort]"
+                                                value="{{ old('memorabilia_updates.'.$item->id.'.sort', $item->sort) }}"
+                                                min="0"
+                                                required
+                                            >
+                                        </label>
+
+                                        <label class="field">
+                                            <span>キャプション</span>
+                                            <input
+                                                type="text"
+                                                name="memorabilia_updates[{{ $item->id }}][caption]"
+                                                value="{{ old('memorabilia_updates.'.$item->id.'.caption', $item->caption) }}"
+                                                maxlength="255"
+                                            >
+                                        </label>
+                                    </div>
+                                </article>
+                            @endforeach
+                        </div>
+                    @else
+                        <p class="edit-empty-note">まだ旅のかけらはありません。</p>
+                    @endif
                 <label class="field field-wide">
                     <span>チケット類の画像</span>
                     <input

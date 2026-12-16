@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @viteReactRefresh
     @vite([
-        'resources/css/app.css',
-        'resources/js/app.jsx',
-        'resources/js/visitedPlace.js',
+    'resources/css/app.css',
+    'resources/js/app.jsx',
+    'resources/js/visitedPlace.js',
+    'resources/js/photoAlbum.js'
     ])
 
     <title>{{ $trip->title }}｜{{ $prefecture->name }}旅行 | 47Memories</title>
@@ -63,7 +64,8 @@
         <div class="memory-layout">
 
             {{-- 01 写真アルバム --}}
-            <section class="memory-card memory-album">
+            
+            <section class="memory-card memory-album" data-photo-album>
                 <p class="memory-kicker">01 / ALBUM</p>
 
                 <div class="memory-section-heading">
@@ -74,79 +76,112 @@
                     </span>
                 </div>
 
+                {{-- 写真カテゴリー --}}
                 <div class="album-index" aria-label="写真カテゴリー">
-                    <span class="index-tab index-tab-all">ALL</span>
+                    <button
+                        type="button"
+                        class="index-tab index-tab-all is-active"
+                        data-album-category=""
+                        aria-pressed="true"
+                    >
+                        ALL
+                    </button>
 
                     @foreach ($photoCategories as $category)
-                        <span class="index-tab">
+                        <button
+                            type="button"
+                            class="index-tab"
+                            data-album-category="{{ $category->id }}"
+                            aria-pressed="false"
+                        >
                             {{ $category->name }}
-                        </span>
+                        </button>
                     @endforeach
                 </div>
 
                 <div class="album-book">
                     <div class="album-paper">
-                        <div class="photo-slideshow" data-photo-slideshow>
-                            <div class="album-spread">
+                        <div class="photo-slideshow">
 
-                                @forelse ($photos->chunk(2) as $photoPair)
-                                    <div
-                                        class="album-spread-page {{ $loop->first ? 'is-active' : '' }}"
-                                        data-spread="{{ $loop->index }}"
-                                    >
+                            {{-- 写真一覧 --}}
+                        <div class="album-spread" data-album-spread>
+                            @foreach ($photos as $photo)
+                                <figure
+                                    class="slideshow-slide"
+                                    data-album-photo
+                                    data-photo-category-id="{{ $photo->photo_category_id ?? '' }}"
+                                >
+                                    <div class="slideshow-photo">
+                                        <img
+                                            src="{{ asset('storage/' . $photo->path) }}"
+                                            alt="{{ $photo->caption ?: '旅行の写真' }}"
+                                            loading="{{ $loop->first ? 'eager' : 'lazy' }}"
+                                        >
 
-                                        @foreach ($photoPair as $photo)
-                                            <figure class="slideshow-slide">
-                                                <div class="slideshow-photo">
-                                                    <img
-                                                        src="{{ asset('storage/' . $photo->path) }}"
-                                                        alt="{{ $photo->caption ?: '旅行の写真' }}"
-                                                        loading="{{ $loop->parent->first ? 'eager' : 'lazy' }}"
-                                                    >
-                                                </div>
+                                        {{-- 写真削除フォーム --}}
+                                        <form
+                                            action="{{ route('trip.photodelete', [
+                                                'trip' => $trip->id,
+                                                'photo' => $photo->id,
+                                            ]) }}"
+                                            method="POST"
+                                            class="photo-delete-form"
+                                            onsubmit="return confirm('この写真を削除しますか？');"
+                                        >
+                                            @csrf
+                                            @method('DELETE')
 
-                                                <figcaption class="slideshow-caption">
-                                                    {{ $photo->caption ?: '旅の写真' }}
-                                                </figcaption>
-                                            </figure>
-                                        @endforeach
-
+                                            <button
+                                                type="submit"
+                                                class="photo-delete-button"
+                                                aria-label="写真を削除"
+                                            >
+                                                ×
+                                            </button>
+                                        </form>
                                     </div>
-                                @empty
-                                    <p class="album-empty">
-                                        写真を添えると、旅のページができあがります。
-                                    </p>
-                                @endforelse
 
+                                    <figcaption class="slideshow-caption">
+                                        {{ $photo->caption ?: '旅の写真' }}
+                                    </figcaption>
+                                </figure>
+                            @endforeach
+                        </div>
+                            
+
+                            {{-- 写真がない場合 --}}
+                            <p class="album-empty" data-album-empty hidden>
+                                写真を添えると、旅のページができあがります。
+                            </p>
+
+                            {{-- ページ送り --}}
+                            <div class="slideshow-controls" data-album-controls>
+                                <button
+                                    class="album-turn"
+                                    type="button"
+                                    data-album-prev
+                                    aria-label="前のページ"
+                                >‹</button>
+
+                                <span class="album-page-label" aria-live="polite">
+                                    <span data-album-current>1</span>
+                                    /
+                                    <span data-album-total>1</span>
+                                </span>
+
+                                <button
+                                    class="album-turn"
+                                    type="button"
+                                    data-album-next
+                                    aria-label="次のページ"
+                                >›</button>
                             </div>
 
-                            @if ($photos->count() > 0)
-                                <div class="slideshow-controls">
-                                    <button
-                                        class="album-turn"
-                                        type="button"
-                                        data-slide-prev
-                                        aria-label="前のページ"
-                                    >‹</button>
-
-                                    <span class="album-page-label" aria-live="polite">
-                                        <span data-slide-current>1</span>
-                                        /
-                                        <span>{{ ceil($photos->count() / 2) }}</span>
-                                    </span>
-
-                                    <button
-                                        class="album-turn"
-                                        type="button"
-                                        data-slide-next
-                                        aria-label="次のページ"
-                                    >›</button>
-                                </div>
-                            @endif
                         </div>
                     </div>
                 </div>
             </section>
+
 
             {{-- 右側 --}}
             <aside class="memory-side">
@@ -160,7 +195,7 @@
                         $keepsakeSlides = $trip->memorabilia->chunk(2);
                     @endphp
 
-                    <div class="keepsake-slideshow" data-photo-slideshow>
+                    <div class="keepsake-slideshow" data-keepsake-slideshow>
                         @forelse ($keepsakeSlides as $slide)
                             <div class="slideshow-slide {{ $loop->first ? 'is-active' : '' }}">
                                 <div class="ticket-grid">
@@ -173,6 +208,28 @@
                                                     alt="{{ $item->caption ?: '旅のチケット' }}"
                                                     loading="{{ $loop->parent->first ? 'eager' : 'lazy' }}"
                                                 >
+
+                                                {{-- チケット削除フォーム --}}
+                                                <form
+                                                    action="{{ route('trip.memorabiliadelete', [
+                                                        'trip' => $trip->id,
+                                                        'memorabilia' => $item->id,
+                                                    ]) }}"
+                                                    method="POST"
+                                                    class="ticket-delete-form"
+                                                    onsubmit="return confirm('このチケットを削除しますか？');"
+                                                >
+                                                    @csrf
+                                                    @method('DELETE')
+
+                                                    <button
+                                                        type="submit"
+                                                        class="ticket-delete-button"
+                                                        aria-label="チケットを削除"
+                                                    >
+                                                        ×
+                                                    </button>
+                                                </form>
                                             </div>
 
                                             <figcaption>
@@ -189,29 +246,29 @@
                             </p>
                         @endforelse
 
-                        @if ($keepsakeSlides->count() > 0)
-                            <div class="slideshow-controls">
-                                <button
-                                    class="album-turn"
-                                    type="button"
-                                    data-slide-prev
-                                    aria-label="前のページ"
-                                >‹</button>
+                        
+                    <div class="slideshow-controls">
+                        <button
+                            class="album-turn"
+                            type="button"
+                            data-keepsake-prev
+                            aria-label="前のページ"
+                        >‹</button>
 
-                                <span class="album-page-label" aria-live="polite">
-                                    <span data-slide-current>1</span>
-                                    /
-                                    <span data-slide-total>{{ $keepsakeSlides->count() }}</span>
-                                </span>
+                        <span class="album-page-label" aria-live="polite">
+                            <span data-keepsake-current>1</span>
+                            /
+                            <span data-keepsake-total>{{ $keepsakeSlides->count() }}</span>
+                        </span>
 
-                                <button
-                                    class="album-turn"
-                                    type="button"
-                                    data-slide-next
-                                    aria-label="次のページ"
-                                >›</button>
-                            </div>
-                        @endif
+                        <button
+                            class="album-turn"
+                            type="button"
+                            data-keepsake-next
+                            aria-label="次のページ"
+                        >›</button>
+                    </div>
+
                     </div>
                 </section>
 
@@ -399,42 +456,57 @@
                 </div>
             </aside>
 
-            {{-- 歩数：日記の上に横線を配置 --}}
-            @php
-                $steps = (int) ($trip->steps ?? 0);
-                $stepsPercentage = min(100, ($steps / 1000000) * 100);
-            @endphp
+            
+{{-- 歩数：日記の上に横線を配置 --}}
+@php
+    $steps = (int) ($trip->steps ?? 0);
 
-            <section class="memory-distance" aria-label="歩いた歩数">
+    // 50,000歩を100%とする
+    $stepsPercentage = min(100, ($steps / 50000) * 100);
 
-                <div class="distance-heading">
-                    <span class="memory-kicker">WALKED STEPS</span>
+    // 1,000歩につき足跡を1つ表示
+    $pawCount = $steps > 0
+        ? (int) ceil(min($steps, 50000) / 1000)
+        : 0;
+@endphp
 
-                    <strong>
-                        {{ number_format($steps) }} 歩
-                    </strong>
-                </div>
+<section class="memory-distance" aria-label="歩いた歩数">
 
-                <div
-                    class="distance-track"
-                    role="progressbar"
-                    aria-label="歩いた歩数"
-                    aria-valuemin="0"
-                    aria-valuemax="1000000"
-                    aria-valuenow="{{ $steps }}"
-                >
-                    <span
-                        class="distance-fill"
-                        style="width: {{ $stepsPercentage }}%"
-                    ></span>
-                </div>
+    <div class="distance-heading">
+        <span class="memory-kicker">WALKED STEPS</span>
+        <strong>{{ number_format($steps) }} 歩</strong>
+    </div>
 
-                <div class="distance-scale" aria-hidden="true">
-                    <span>0 歩</span>
-                    <span>1,000,000 歩</span>
-                </div>
+    <div class="distance-journey">
+        <div class="distance-track"
+            role="progressbar"
+            aria-label="歩いた歩数"
+            aria-valuemin="0"
+            aria-valuemax="50000"
+            aria-valuenow="{{ min($steps, 50000) }}"
+        >
+            <span
+                class="distance-fill"
+                style="width: {{ $stepsPercentage }}%"
+            ></span>
 
-            </section>
+            @for ($i = 0; $i < $pawCount; $i++)
+                <span
+                    class="distance-footprint {{ $i % 2 === 0 ? 'paw-top' : 'paw-bottom' }}"
+                    style="left: {{ ($i + 1) / $pawCount * $stepsPercentage }}%"
+                    aria-hidden="true"
+                >🐾</span>
+            @endfor
+        </div>
+
+        <div class="distance-scale" aria-hidden="true">
+            <span>0 歩</span>
+            <span>50,000 歩</span>
+        </div>
+    </div>
+
+</section>
+
 
             {{-- 04 日記 --}}
             <section class="memory-card memory-diary">
