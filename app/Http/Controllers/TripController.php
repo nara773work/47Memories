@@ -141,18 +141,18 @@ class TripController extends Controller
 
         // 既存写真の代表写真設定を更新
         foreach ($photoUpdates as $photoId => $photoData) {
-    $photo = $trip->photos()->find($photoId);
+            $photo = $trip->photos()->find($photoId);
 
-    if ($photo) {
-        $photo->update([
-            'sort' => $photoData['sort'],
-            'index' => filter_var(
-                $photoData['index'] ?? false,
-                FILTER_VALIDATE_BOOLEAN
-            ) ? '1' : '0',
-        ]);
-    }
-}
+            if ($photo) {
+                $photo->update([
+                    'sort' => $photoData['sort'],
+                    'index' => filter_var(
+                        $photoData['index'] ?? false,
+                        FILTER_VALIDATE_BOOLEAN
+                    ) ? '1' : '0',
+                ]);
+            }
+        }
 
         $action($trip, $photos, $memorabilia);
 
