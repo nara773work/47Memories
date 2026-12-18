@@ -127,14 +127,19 @@ git clone https://github.com/nara773work/47Memories
 cd ディレクトリ名
 ```
 
-### 依存関係のインストール
-```bash
-./vendor/bin/sail composer install
-```
-
 ### 環境変数を設定
 ```bash
 cp .env.example .env
+```
+
+### 依存関係のインストール
+```bash
+docker run --rm \
+    -u "$(id -u):$(id -g)" \
+    -v "$(pwd):/var/www/html" \
+    -w /var/www/html \
+    laravelsail/php84-composer:latest \
+    composer install --ignore-platform-reqs
 ```
 
 ### コンテナの起動
@@ -147,9 +152,9 @@ cp .env.example .env
 ./vendor/bin/sail artisan key:generate
 ```
 
-### JavaScriptの依存関係をインストール
+### リンクを作成する
 ```bash
-./vendor/bin/sail npm install
+./vendor/bin/sail artisan storage:link
 ```
 
 ### DB作成・初期データ投入 
@@ -162,14 +167,14 @@ cp .env.example .env
 ./vendor/bin/sail artisan migrate:fresh 
 ```
 
+### JavaScriptの依存関係をインストール
+```bash
+./vendor/bin/sail npm install
+```
+
 ### Viteを起動
 ```bash
 ./vendor/bin/sail npm run dev
-```
-
-### リンクを作成する
-```bash
-./vendor/bin/sail artisan storage:link
 ```
 
 ### コードの整列
